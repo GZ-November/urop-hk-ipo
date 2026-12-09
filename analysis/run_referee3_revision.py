@@ -119,20 +119,26 @@ def run_pricing_window_split() -> None:
         & (mb["bbg_pricing_date_dt"] < mb["listing_date_dt"])
     )
     mb["valid_pricing_date"] = ok_price.astype(int)
-    pre, post = [], []
+    pre, post, pre_m1, post_m1 = [], [], [], []
     for _, r in mb.iterrows():
         if not r["valid_pricing_date"]:
-            pre.append(np.nan)
-            post.append(np.nan)
+            pre.append(np.nan); post.append(np.nan)
+            pre_m1.append(np.nan); post_m1.append(np.nan)
             continue
         p_launch = close_on_or_before(r["prospectus_date_dt"])
         p_price = close_on_or_before(r["bbg_pricing_date_dt"])
+        p_price_m1 = close_before(r["bbg_pricing_date_dt"])
         p_last = close_before(r["listing_date_dt"])
         pre.append((p_price / p_launch - 1.0) * 100.0)
         post.append((p_last / p_price - 1.0) * 100.0)
+        pre_m1.append((p_price_m1 / p_launch - 1.0) * 100.0)
+        post_m1.append((p_last / p_price_m1 - 1.0) * 100.0)
     mb["hsi_pre_pricing_pct"] = pre
     mb["hsi_post_pricing_pct"] = post
-    for base in ["hsi_ret_sub_window_pct", "hsi_ret_pre30td_pct", "hsi_pre_pricing_pct", "hsi_post_pricing_pct"]:
+    mb["hsi_pre_pricing_m1_pct"] = pre_m1
+    mb["hsi_post_pricing_m1_pct"] = post_m1
+    mb["pricing_ym"] = mb["bbg_pricing_date_dt"].dt.strftime("%Y-%m")
+    for base in ["hsi_ret_sub_window_pct", "hsi_ret_pre30td_pct", "hsi_pre_pricing_pct", "hsi_post_pricing_pct", "hsi_pre_pricing_m1_pct", "hsi_post_pricing_m1_pct"]:
         x = pd.to_numeric(mb[base], errors="coerce")
         mb[base + "_pos"] = x.clip(lower=0)
         mb[base + "_neg"] = x.clip(upper=0)
@@ -170,8 +176,21 @@ def run_pricing_window_split() -> None:
                           Panel="A_Day1_Return", Specification="A3_Split_at_Pricing_Date", Outcome="IR_pct_winsorised"))
     rows.append(_wald_row(f2, "hsi_post_pricing_pct_pos", "hsi_post_pricing_pct_neg",
                           Panel="A_Day1_Return", Specification="A3_Split_at_Pricing_Date", Outcome="IR_pct_winsorised"))
+    # Strict T_price - 1 cutoff + pricing-month clustered SEs (referee check)
+    split_m1 = (
+        "ir_wins ~ hsi_pre_pricing_m1_pct_pos + hsi_pre_pricing_m1_pct_neg + "
+        "hsi_post_pricing_m1_pct_pos + hsi_post_pricing_m1_pct_neg + " + base_ctrl
+    )
+    f2_m1_cl = smf.ols(split_m1, data=s1).fit(cov_type="cluster", cov_kwds={"groups": s1["pricing_ym"]})
+    for v in ["hsi_pre_pricing_m1_pct_pos", "hsi_pre_pricing_m1_pct_neg",
+              "hsi_post_pricing_m1_pct_pos", "hsi_post_pricing_m1_pct_neg"]:
+        rows.append(_hc3_row(f2_m1_cl, v, Panel="A_Day1_Return",
+                             Specification="A4_Split_TpriceMinus1_ClustPricingMonth", Outcome="IR_pct_winsorised"))
+    rows.append(_wald_row(f2_m1_cl, "hsi_pre_pricing_m1_pct_pos", "hsi_pre_pricing_m1_pct_neg",
+                          Panel="A_Day1_Return", Specification="A4_Split_TpriceMinus1_ClustPricingMonth", Outcome="IR_pct_winsorised"))
 
     # Does pre-pricing news move the offer price inside the range? (bookbuilt-range deals only)
+    # Also run a timing placebo adding post-pricing news, which cannot move the already-locked P0.
     rng = s1[s1["is_range"] == 1].copy()
     for dep in ["range_pos", "log_p0_over_pmax"]:
         sub = rng.dropna(subset=[dep])
@@ -181,6 +200,16 @@ def run_pricing_window_split() -> None:
         ).fit(cov_type="HC3")
         for v in ["hsi_pre_pricing_pct_pos", "hsi_pre_pricing_pct_neg"]:
             rows.append(_hc3_row(fit, v, Panel="B_Offer_Price_Position", Specification="B1_Range_Deals", Outcome=dep))
+        fit_pl = smf.ols(
+            f"{dep} ~ hsi_pre_pricing_pct_pos + hsi_pre_pricing_pct_neg + "
+            f"hsi_post_pricing_pct_pos + hsi_post_pricing_pct_neg + {base_ctrl}",
+            data=sub,
+        ).fit(cov_type="HC3")
+        for v in [
+            "hsi_pre_pricing_pct_pos", "hsi_pre_pricing_pct_neg",
+            "hsi_post_pricing_pct_pos", "hsi_post_pricing_pct_neg",
+        ]:
+            rows.append(_hc3_row(fit_pl, v, Panel="B_Offer_Price_Position", Specification="B2_Timing_Placebo_PostPricing", Outcome=dep))
 
     # Ex-ante room to revise: fixed-price deals have none; range deals can move down, and up only to P_max.
     fx = s1.dropna(subset=["is_range"]).copy()
@@ -302,13 +331,14 @@ def run_mechanism_relabel() -> None:
     # Pre/post comparison with controls fixed when the prospectus is published.
     mbm = pd.read_csv(MB_MASTER_CSV, low_memory=False)
     mbm["stock_code"] = mbm["Stock Code"].astype(str).str.strip()
-    n = n.merge(mbm[["stock_code", "First-day flipping ratio (%)", "Industry classification code"]], on="stock_code", how="left")
+    n = n.merge(mbm[["stock_code", "First-day flipping ratio (%)", "Industry classification code", "Global Offering (without option)"]], on="stock_code", how="left")
     n["day1_turnover_pct"] = pd.to_numeric(n["First-day flipping ratio (%)"], errors="coerce") * 100.0
     n["log_ir"] = np.log1p(pd.to_numeric(n["initial_return_pct"], errors="coerce") / 100.0)
     n["post_reg"] = n["post_aug2025_prospectus"].astype(int)
     n["hsics"] = n["Industry classification code"].fillna("UNK")
     n["list_ym"] = pd.to_datetime(n["listing_date"]).dt.strftime("%Y-%m")
-    shares_base = pd.to_numeric(n["public_shares_final"], errors="coerce") + pd.to_numeric(n["placing_shares_final"], errors="coerce")
+    # Use initial prospectus offering shares (pre-OSAO / pre-greenshoe) for predetermined prospectus-time scale
+    shares_base = pd.to_numeric(n["Global Offering (without option)"], errors="coerce")
     n["log_max_size"] = np.log(shares_base * pd.to_numeric(n["max_offer_price_hkd"], errors="coerce") / 1e6)
     n["log_proc"] = np.log(pd.to_numeric(n["gross_proceeds_hkd_m"], errors="coerce"))
     for c in ["is_ah_dual_listed", "is_18a", "is_18c"]:
@@ -328,7 +358,7 @@ def run_mechanism_relabel() -> None:
             sub = n if "Excluding" not in lbl else n[n["is_18c"] == 0]
             need = [dep, "log_max_size"] + (["log_proc", "cornerstone_pct_of_offering"] if "Earlier" in lbl else [])
             sub = sub.dropna(subset=need).copy()
-            fit = smf.ols(fml.format(dep=dep), data=sub).fit(cov_type="cluster", cov_kwds={"groups": sub["list_ym"]})
+            fit = smf.ols(fml.format(dep=dep), data=sub).fit(cov_type="cluster", cov_kwds={"groups": sub["list_ym"]}, use_t=True)
             rows.append({"Panel": "D_PrePost_Comparison", "Group": lbl, "Measure": dep,
                          "Value": round(float(fit.params["post_reg"]), 4),
                          "Note": f"t={fit.tvalues['post_reg']:+.2f}, p={fit.pvalues['post_reg']:.3f}, N={int(fit.nobs)}, "
@@ -365,6 +395,14 @@ def run_ballot_costs() -> None:
     rows.append({"Scenario": "Pool A one lot, cash, net of fees, sale costs and HIBOR", "N": int(x1.notna().sum()),
                  "Mean_Net_Pct": round(float(x1.mean()), 4), "Median_Net_HKD_per_Application": round(float(h1.median()), 0),
                  "Mean_Net_HKD_per_Application": round(float(h1.mean()), 0)})
+    m226_px = pd.read_csv(MICRO_226)[["stock_code", "max_offer_price_hkd", "p0_offer_price_hkd"]]
+    rj = r.merge(m226_px, on="stock_code", how="left")
+    px_ratio = (pd.to_numeric(rj["max_offer_price_hkd"], errors="coerce") / pd.to_numeric(rj["p0_offer_price_hkd"], errors="coerce")).fillna(1.0)
+    x1_pmax = pd.to_numeric(rj["net_fee_ret_1lot_pct"], errors="coerce") / px_ratio - (pd.to_numeric(rj["settlement_freeze_days"], errors="coerce") / 365.0) * pd.to_numeric(rj["hibor_1m_annual_pct"], errors="coerce")
+    h1_pmax = (c1 * px_ratio) * x1_pmax / 100.0
+    rows.append({"Scenario": "Pool A one lot, cash locked at max offer price P_max, net of fees, sale costs and HIBOR", "N": int(x1_pmax.notna().sum()),
+                 "Mean_Net_Pct": round(float(x1_pmax.mean()), 4), "Median_Net_HKD_per_Application": round(float(h1_pmax.median()), 0),
+                 "Mean_Net_HKD_per_Application": round(float(h1_pmax.mean()), 0)})
     rows.append({"Scenario": "Holding days used in detailed scenario (mean / median)", "N": len(r),
                  "Mean_Net_Pct": round(float(r["settlement_freeze_days"].mean()), 2),
                  "Median_Net_HKD_per_Application": float(r["settlement_freeze_days"].median()), "Mean_Net_HKD_per_Application": np.nan})

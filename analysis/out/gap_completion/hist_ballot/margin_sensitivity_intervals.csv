@@ -1,0 +1,50 @@
+Cohort,PoolB_N,Margin_Package,Leverage_Pct,Mean_Holding_Days,Mean_1M_HIBOR_Pct,Mean_Net_Applied_Pct,Mean_Net_OwnCash_Pct,Mean_Net_HKD,Median_Net_HKD
+2023 Pre-FINI (T+5 Escrow),47,"Flat-fee FINI package (0% loan int., 10% cash @ HIBOR)",90,7.77,4.38,-1.972,-19.72,-85801.0,-815.0
+2023 Pre-FINI (T+5 Escrow),47,"90% margin @ deal 1M HIBOR, actual holding days",90,7.77,4.38,-2.055394,-20.5539,-91193.0,-3024.0
+2023 Pre-FINI (T+5 Escrow),47,"90% margin @ 1M HIBOR + 100 bps, actual days",90,7.77,4.38,-2.074542,-20.7454,-92394.0,-3809.0
+2023 Pre-FINI (T+5 Escrow),47,"90% margin @ 1M HIBOR + 150 bps, actual days",90,7.77,4.38,-2.084117,-20.8412,-92995.0,-4202.0
+2023 Pre-FINI (T+5 Escrow),47,"95% margin (5% cash) @ 1M HIBOR + 100 bps, actual days",95,7.77,4.38,-2.075606,-41.5121,-92461.0,-3853.0
+2023 Pre-FINI (T+5 Escrow),47,Table formula: 2-day 90% margin @ 3.80% p.a.,90,7.77,4.38,-1.883988,-18.8399,-81041.0,-322.0
+2023 Pre-FINI (T+5 Escrow),47,Table formula: 3-day 90% margin @ 3.80% p.a.,90,7.77,4.38,-1.893358,-18.9336,-81638.0,-748.0
+2025 All Main Board,112,"Flat-fee FINI package (0% loan int., 10% cash @ HIBOR)",90,4.64,2.63,-0.638384,-6.3838,-35644.0,469.0
+2025 All Main Board,112,"90% margin @ deal 1M HIBOR, actual holding days",90,4.64,2.63,-0.66872,-6.6872,-37293.0,-1659.0
+2025 All Main Board,112,"90% margin @ 1M HIBOR + 100 bps, actual days",90,4.64,2.63,-0.680168,-6.8017,-37927.0,-2184.0
+2025 All Main Board,112,"90% margin @ 1M HIBOR + 150 bps, actual days",90,4.64,2.63,-0.685892,-6.8589,-38244.0,-2487.0
+2025 All Main Board,112,"95% margin (5% cash) @ 1M HIBOR + 100 bps, actual days",95,4.64,2.63,-0.680804,-13.6161,-37962.0,-2210.0
+2025 All Main Board,112,Table formula: 2-day 90% margin @ 3.80% p.a.,90,4.64,2.63,-0.643361,-6.4336,-35966.0,-187.0
+2025 All Main Board,112,Table formula: 3-day 90% margin @ 3.80% p.a.,90,4.64,2.63,-0.652731,-6.5273,-36487.0,-749.0
+2025 Pre-Aug Legacy PN18,51,"Flat-fee FINI package (0% loan int., 10% cash @ HIBOR)",90,4.51,2.07,-0.680111,-6.8011,-43610.0,2237.0
+2025 Pre-Aug Legacy PN18,51,"90% margin @ deal 1M HIBOR, actual holding days",90,4.51,2.07,-0.702969,-7.0297,-44824.0,1247.0
+2025 Pre-Aug Legacy PN18,51,"90% margin @ 1M HIBOR + 100 bps, actual days",90,4.51,2.07,-0.714089,-7.1409,-45438.0,685.0
+2025 Pre-Aug Legacy PN18,51,"90% margin @ 1M HIBOR + 150 bps, actual days",90,4.51,2.07,-0.719649,-7.1965,-45745.0,304.0
+2025 Pre-Aug Legacy PN18,51,"95% margin (5% cash) @ 1M HIBOR + 100 bps, actual days",95,4.51,2.07,-0.714707,-14.2941,-45472.0,643.0
+2025 Pre-Aug Legacy PN18,51,Table formula: 2-day 90% margin @ 3.80% p.a.,90,4.51,2.07,-0.679933,-6.7993,-43672.0,1615.0
+2025 Pre-Aug Legacy PN18,51,Table formula: 3-day 90% margin @ 3.80% p.a.,90,4.51,2.07,-0.689302,-6.893,-44194.0,1140.0
+2025 Post-Aug Mechanism B,54,"Flat-fee FINI package (0% loan int., 10% cash @ HIBOR)",90,4.78,3.12,-0.654682,-6.5468,-31328.0,302.0
+2025 Post-Aug Mechanism B,54,"90% margin @ deal 1M HIBOR, actual holding days",90,4.78,3.12,-0.691875,-6.9188,-33370.0,-1848.0
+2025 Post-Aug Mechanism B,54,"90% margin @ 1M HIBOR + 100 bps, actual days",90,4.78,3.12,-0.703656,-7.0366,-34017.0,-2585.0
+2025 Post-Aug Mechanism B,54,"90% margin @ 1M HIBOR + 150 bps, actual days",90,4.78,3.12,-0.709547,-7.0955,-34340.0,-2921.0
+2025 Post-Aug Mechanism B,54,"95% margin (5% cash) @ 1M HIBOR + 100 bps, actual days",95,4.78,3.12,-0.704311,-14.0862,-34053.0,-2622.0
+2025 Post-Aug Mechanism B,54,Table formula: 2-day 90% margin @ 3.80% p.a.,90,4.78,3.12,-0.663823,-6.6382,-31856.0,-514.0
+2025 Post-Aug Mechanism B,54,Table formula: 3-day 90% margin @ 3.80% p.a.,90,4.78,3.12,-0.673193,-6.7319,-32372.0,-1089.0
+2025 Post-Aug Mechanism A,3,"Flat-fee FINI package (0% loan int., 10% cash @ HIBOR)",90,4.67,2.41,-0.195036,-1.9504,-10415.0,-4055.0
+2025 Post-Aug Mechanism A,3,"90% margin @ deal 1M HIBOR, actual holding days",90,4.67,2.41,-0.219782,-2.1978,-11883.0,-5841.0
+2025 Post-Aug Mechanism A,3,"90% margin @ 1M HIBOR + 100 bps, actual days",90,4.67,2.41,-0.231288,-2.3129,-12654.0,-6485.0
+2025 Post-Aug Mechanism A,3,"90% margin @ 1M HIBOR + 150 bps, actual days",90,4.67,2.41,-0.237042,-2.3704,-13039.0,-6807.0
+2025 Post-Aug Mechanism A,3,"95% margin (5% cash) @ 1M HIBOR + 100 bps, actual days",95,4.67,2.41,-0.231928,-4.6386,-12696.0,-6521.0
+2025 Post-Aug Mechanism A,3,Table formula: 2-day 90% margin @ 3.80% p.a.,90,4.67,2.41,-0.206863,-2.0686,-11213.0,-4661.0
+2025 Post-Aug Mechanism A,3,Table formula: 3-day 90% margin @ 3.80% p.a.,90,4.67,2.41,-0.216233,-2.1623,-11812.0,-5151.0
+2025 Ch18C Special,4,"Flat-fee FINI package (0% loan int., 10% cash @ HIBOR)",90,4.5,3.37,-0.218842,-2.1884,-11258.0,1777.0
+2025 Ch18C Special,4,"90% margin @ deal 1M HIBOR, actual holding days",90,4.5,3.37,-0.25616,-2.5616,-13293.0,-145.0
+2025 Ch18C Special,4,"90% margin @ 1M HIBOR + 100 bps, actual days",90,4.5,3.37,-0.267256,-2.6726,-13897.0,-685.0
+2025 Ch18C Special,4,"90% margin @ 1M HIBOR + 150 bps, actual days",90,4.5,3.37,-0.272804,-2.728,-14200.0,-956.0
+2025 Ch18C Special,4,"95% margin (5% cash) @ 1M HIBOR + 100 bps, actual days",95,4.5,3.37,-0.267872,-5.3574,-13931.0,-715.0
+2025 Ch18C Special,4,Table formula: 2-day 90% margin @ 3.80% p.a.,90,4.5,3.37,-0.228211,-2.2821,-11774.0,1061.0
+2025 Ch18C Special,4,Table formula: 3-day 90% margin @ 3.80% p.a.,90,4.5,3.37,-0.237581,-2.3758,-12285.0,542.0
+2026 Census Reference,111,"Flat-fee FINI package (0% loan int., 10% cash @ HIBOR)",90,4.42,2.69,-0.035351,-0.3535,-3648.0,756.0
+2026 Census Reference,111,"90% margin @ deal 1M HIBOR, actual holding days",90,4.42,2.69,-0.06453,-0.6453,-5384.0,-916.0
+2026 Census Reference,111,"90% margin @ 1M HIBOR + 100 bps, actual days",90,4.42,2.69,-0.075437,-0.7544,-6033.0,-1458.0
+2026 Census Reference,111,"90% margin @ 1M HIBOR + 150 bps, actual days",90,4.42,2.69,-0.08089,-0.8089,-6357.0,-1798.0
+2026 Census Reference,111,"95% margin (5% cash) @ 1M HIBOR + 100 bps, actual days",95,4.42,2.69,-0.076043,-1.5209,-6069.0,-1496.0
+2026 Census Reference,111,Table formula: 2-day 90% margin @ 3.80% p.a.,90,4.42,2.69,-0.046325,-0.4633,-4276.0,42.0
+2026 Census Reference,111,Table formula: 3-day 90% margin @ 3.80% p.a.,90,4.42,2.69,-0.055695,-0.5569,-4832.0,-481.0

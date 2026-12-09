@@ -313,11 +313,11 @@ def main() -> None:
             return "Ch. 18C Specialist Technology"
         if is_truthy(r.get("is_18a")) or is_truthy(r.get("m226_18a")):
             return "Ch. 18A Pre-Revenue Biotech"
-        if is_truthy(r.get("is_wvr")) or is_truthy(r.get("m226_wvr")) or str(r.get("listing_route", "")).find("19C") >= 0:
+        if is_truthy(r.get("is_wvr")) or is_truthy(r.get("m226_wvr")) or str(r.get("listing_route", "")).find("19C") >= 0 or bool(re.search(r"-\s*(?:S|SW|W)\b", str(r.get("company_name", "") or ""))):
             return "Ch. 8A WVR / Ch. 19C Secondary"
-        if is_truthy(r.get("m226_ah")) or (r.get("cohort_year", 0) < 2025 and is_truthy(r.get("is_ah")) and str(r.get("listing_route", "")).find("A+H") >= 0):
+        if is_truthy(r.get("is_ah_verified")) or is_truthy(r.get("m226_ah")):
             return "A+H Dual-Listed Issuers"
-        if is_truthy(r.get("is_prc_joint_stock")):
+        if is_truthy(r.get("is_prc_h_share")) or is_truthy(r.get("is_prc_joint_stock")):
             return "Pure Ch. 19A PRC H-Shares (Non-A+H)"
         return "Rule 8.05 Offshore (Cayman / HK)"
 
@@ -2060,8 +2060,8 @@ def main() -> None:
     mb_pn["run_v"] = np.log(mb_pn["sub_x"].where(mb_pn["sub_x"] > 0) / 15.0)
     mb_pn["ret_sh"] = pd.to_numeric(mb_pn["public_tranche_proceeds_share"], errors="coerce") * 100.0
     mb_pn["log_ir"] = np.log1p((pd.to_numeric(mb_pn["ir_close_pct"], errors="coerce") / 100.0).clip(lower=-0.95))
-    loc_pn = mb_pn[mb_pn["run_v"].between(-0.65, 0.65)].dropna(subset=["run_v"]).copy()
-    bins_pn = np.linspace(-0.65, 0.65, 14)
+    loc_pn = mb_pn[mb_pn["run_v"].between(-0.45, 0.45)].dropna(subset=["run_v"]).copy()
+    bins_pn = np.linspace(-0.45, 0.45, 12)
     loc_pn["bin"] = pd.cut(loc_pn["run_v"], bins=bins_pn)
 
     for ax_sub, y_col, y_lbl, ttl_sub, jmp_lbl in [
@@ -2111,7 +2111,7 @@ def main() -> None:
 
     # --- FIGURE 7: FINI HIBOR Freezes & Rock (1986) Rationing ---
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.2))
-    tiers_h = ["Cold/Mod\n(<HK$10B)", "Warm\n(10B–100B)", "Hot Freeze\n(>=HK$100B)"]
+    tiers_h = ["Cold/Mod\n(<HK$10B)", "Warm\n(10B–100B)", "Hot Freeze\n(\u2265HK$100B)"]
     pre_sp = hibor_t[hibor_t["Settlement_Regime"].str.startswith("Pre-FINI")]["Mean_1W_Minus_3M_Spread_bps"].values
     post_sp = hibor_t[hibor_t["Settlement_Regime"].str.startswith("Post-FINI")]["Mean_1W_Minus_3M_Spread_bps"].values
     xh = np.arange(3)
@@ -2122,31 +2122,68 @@ def main() -> None:
     ax1.set_xticks(xh)
     ax1.set_xticklabels(tiers_h)
     ax1.set_ylabel("Mean Peak 1W minus 3M HIBOR Spread (bps)")
-    ax1.set_title("(a) Elimination of Hot-IPO Interbank Term-Structure Inversion")
+    ax1.set_title("(a) Hot-IPO Interbank Spread Before vs. After FINI")
     ax1.legend(loc="upper left", frameon=False)
 
-    strat_lbls = ["First-Day Return\nfrom Offer Price", "Pool A\n1-Lot Net", "Pool A\n10-Lot Net", "Pool B Min-Size\nFinanced Net"]
-    strat_means = [
-        float(gross_ir_113.mean()),
+    # Three-step payoff decomposition across order sizes (N=113; Pool B N=111)
+    pb_mask = a_pb.notna() & ret_pb.notna()
+    const_fill_means = [
+        float((a_1lot.mean() / 100.0) * gross_ir_113.mean()),
+        float((a_10lot.mean() / 100.0) * gross_ir_113.mean()),
+        float((a_pb[pb_mask].mean() / 100.0) * gross_ir_113[pb_mask].mean()),
+    ]
+    actual_gross_means = [
+        float(ret_1lot.mean()),
+        float(ret_10lot.mean()),
+        float(ret_pb[pb_mask].mean()),
+    ]
+    net_means = [
         float(net_cash_1lot.mean()),
         float(net_cash_10lot.mean()),
         float(net_pb.dropna().mean()),
     ]
-    strat_meds = [
-        float(gross_ir_113.median()),
-        float(net_cash_1lot.median()),
-        float(net_cash_10lot.median()),
-        float(net_pb.dropna().median()),
+    strat_lbls = [
+        "Pool A: 1-Lot Cash\n(Med. HK$4,358;\nHK$79 mean / HK$19 med.)",
+        "Pool A: 10-Lot Cash\n(N = 113;\n3.54% mean fill)",
+        "Pool B: Min.-Size Financed\n(\u2265HK$5M, 10% own cash;\n-0.56% on own cash)",
     ]
-    xr = np.arange(4)
-    ax2.bar(xr - 0.18, strat_means, width=0.35, color=NAVY, alpha=0.88, label="Mean Return (%)")
-    ax2.bar(xr + 0.18, strat_meds, width=0.35, color=OCHRE, alpha=0.90, label="Median Return (%)")
+    xr = np.arange(3)
+    w_b = 0.25
+    b1 = ax2.bar(xr - w_b, const_fill_means, width=w_b, color=SLATE, alpha=0.82, label="1. Constant-Fill Gross (Mean Fill \u00d7 Mean IR)")
+    b2 = ax2.bar(xr, actual_gross_means, width=w_b, color=OCHRE, alpha=0.90, label="2. Actual-Schedule Gross (+ Fill–Return Cov.)")
+    b3 = ax2.bar(xr + w_b, net_means, width=w_b, color=NAVY, alpha=0.92, label="3. Net Return per HK$ Applied (After Fees/Margin)")
+    for bars in (b1, b2, b3):
+        for bar in bars:
+            h = bar.get_height()
+            va = "bottom" if h >= 0 else "top"
+            y_off = 0.12 if h >= 0 else -0.14
+            ax2.text(
+                bar.get_x() + bar.get_width() / 2.0,
+                h + y_off,
+                f"{h:+.2f}%",
+                ha="center",
+                va=va,
+                fontsize=7.3,
+                color="#1B2A4A",
+            )
     ax2.axhline(0, color="black", linewidth=0.8)
+    ax2.set_ylim(-0.95, 7.2)
     ax2.set_xticks(xr)
-    ax2.set_xticklabels(strat_lbls)
-    ax2.set_ylabel("Return per Dollar Applied For (%)")
-    ax2.set_title("(b) Rock (1986) Rationing Across 2026 Main Board Census (N=113)")
-    ax2.legend(loc="upper right", frameon=False)
+    ax2.set_xticklabels(strat_lbls, fontsize=8.0, parse_math=False)
+    ax2.set_ylabel("Mean Return per HK$ Applied For (%)", parse_math=False)
+    ax2.set_title("(b) 2026 Ballot Payoff Decomposition (N = 113)")
+    ax2.legend(loc="upper right", fontsize=7.2, frameon=False)
+    ax2.text(
+        0.98,
+        0.58,
+        f"Full-Fill (100% Allotted):\n+{gross_ir_113.mean():.2f}% mean (+{gross_ir_113.median():.2f}% med.)\nPool B detailed med.: -HK$916 to +HK$756",
+        transform=ax2.transAxes,
+        ha="right",
+        va="top",
+        fontsize=7.3,
+        parse_math=False,
+        bbox={"boxstyle": "round,pad=0.35", "facecolor": "#F5F7FA", "edgecolor": "#B0BAC9", "linewidth": 0.7},
+    )
     fig.tight_layout()
     save_fig(fig, "journal_fig7")
 

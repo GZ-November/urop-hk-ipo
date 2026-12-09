@@ -1,0 +1,11 @@
+cohort_group,code,spotcheck_reason,status,offer_price_hkd,board_lot_units,ir_pct,holding_days,hibor_1m_pct,alloc_rate_1lot_pct,alloc_rate_poolB_min_pct,pdf_page_1lot,rule_1lot,source_sha256_prefix
+2025,3750.HK,"CATL (2025Q2 Legacy PN18, cross-page split)",reconciled_exact,263.0,100,12.39,5.0,1.9365,10.0005,0.5112,21,"10,518 out of 105,175 to receive 100 Shares",557166cf0ec4348e
+2025,2097.HK,Mixue Group (2025Q1 Legacy PN18),reconciled_exact,202.5,100,43.21,5.0,4.0583,7.9996,0.12,11,"7,504 out of 93,805 to receive 100 Shares",bfc2909f8329b108
+2025,6603.HK,"2025Q2 Legacy PN18 with 141,600 employee reserved shares",reconciled_exact,27.8,200,41.36,5.0,0.5351,10.002,0.18,12,"3,563 out of 35,623 applicants to receive 200 shares",f54715fcc9cb7d24
+2025,0805.HK,2025Q1 Legacy PN18 with Pool B applied-shares omitted in PDF,reconciled_exact,1.27,2000,-22.83,5.0,4.5929,80.041,60.0,7,"1,171 out of 1,463 applicants to receive 2,000 shares",fec8065c70b0ba94
+2025,2617.HK,2025Q2 Legacy PN18 with font-shifted two-row distribution,reconciled_exact,13.15,500,78.71,5.0,0.6319,0.8001,0.0701,18,394 out of 49244 applicants to receive 500 Shares,a75c06683c74d4cc
+2025,2543.HK,"DAHON Tech (2025Q3 Mech B, board lot from prospectus p.301)",reconciled_exact,49.5,100,14.95,5.0,3.2966,0.0199,0.0097,12,"10 out of 50,347 to receive 100 Shares",27239d377e1d148b
+2025,2693.HK,2025Q4 Mech B gross-total + winners two-row format,reconciled_exact,7.3,500,2.19,5.0,2.6256,0.0271,0.0107,8,13 out of 48023 applicants to receive 500 Shares,caf60604855092e5
+2023_PreFINI,6979.HK,ZJLD Group (2023 Pre-FINI),reconciled_exact,10.82,200,-17.93,7.0,2.813,100.0,60.0,11,200 shares,f17a2237a9dbf711
+2023_PreFINI,2482.HK,Logory (2023 Pre-FINI 'to received' PDF typo),reconciled_exact,2.9,1000,-2.07,7.0,2.9233,30.0054,18.9333,14,"1,662 out of 5,539 applicants to received 1,000 H Shares",08f93f761dca66cd
+2023_PreFINI,2271.HK,Zhong An Smart Living (2023 Pre-FINI + preferential),reconciled_exact,1.18,2000,2.54,7.0,4.9375,50.0,70.4,21,"541 out of 1,082 applicants to receive 2,000 Shares",06abaa9d8be57774

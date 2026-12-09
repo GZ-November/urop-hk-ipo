@@ -400,24 +400,25 @@ def _render_tabular_only(tbl: TableBlock) -> str:
     for j, align in enumerate(tbl.aligns):
         maxlen = max_col_lens[j]
         hdr_len = _visible_len(tbl.headers[j])
-        if j == 0 and maxlen > 26:
-            raw_widths.append(min(6.2, max(3.6, maxlen * 0.115)))
+        wrap_thresh = 14 if ncols >= 8 else 22
+        if j == 0 and maxlen > 22:
+            raw_widths.append(min(6.0, max(3.4, maxlen * 0.115)))
             is_wrapped.append(True)
-        elif maxlen > 24 or hdr_len > 22:
-            raw_widths.append(min(5.8, max(2.2, max(maxlen, hdr_len) * 0.11)))
+        elif maxlen > wrap_thresh or hdr_len > wrap_thresh:
+            raw_widths.append(min(5.4, max(1.45, max(maxlen, hdr_len) * 0.105)))
             is_wrapped.append(True)
         else:
             raw_widths.append(0.0)
             is_wrapped.append(False)
 
     sum_w = sum(raw_widths)
-    fixed_est = sum(1.3 for w in raw_widths if w == 0.0)
-    avail_w = max(8.0, target_cm - fixed_est)
+    fixed_est = sum(1.15 for w in raw_widths if w == 0.0)
+    avail_w = max(7.0, target_cm - fixed_est - 2.0 * ncols * 0.12)
     scale = min(1.0, avail_w / sum_w) if sum_w > 0 else 1.0
 
     for j, align in enumerate(tbl.aligns):
         if is_wrapped[j]:
-            w = max(1.9, raw_widths[j] * scale)
+            w = max(1.3, raw_widths[j] * scale)
             if align == "c":
                 col_specs.append(rf">{{\centering\arraybackslash}}p{{{w:.2f}cm}}")
             elif align == "r":
@@ -500,10 +501,11 @@ def _render_longtable(caption: str, tbl: TableBlock, note_md: str | None) -> str
             cell_max = max((_visible_len(seg) for seg in lines_in_cell), default=1)
             max_col_lens[j] = max(max_col_lens[j], cell_max)
 
-    # Allocate 15.2 cm total across columns (fits comfortably inside letterpaper \textwidth with 4pt tabcolsep)
+    # Allocate inside 16.0 cm usable textwidth accounting for 4pt tabcolsep per column edge
     is_short = [max_col_lens[j] <= 8 for j in range(ncols)]
-    short_width = sum(1.15 for s in is_short if s)
-    avail_cm = max(8.0, 15.2 - short_width)
+    short_width = sum(1.10 for s in is_short if s)
+    sep_width = 2.0 * ncols * 0.141
+    avail_cm = max(6.0, 15.8 - short_width - sep_width)
     # Use sqrt weighting so very long cells don't starve medium columns
     weights = [0.0 if is_short[j] else (max_col_lens[j] ** 0.55) for j in range(ncols)]
     w_sum = sum(weights) or 1.0
@@ -513,7 +515,7 @@ def _render_longtable(caption: str, tbl: TableBlock, note_md: str | None) -> str
         if is_short[j]:
             col_specs.append(align)
         else:
-            w = max(2.2, avail_cm * (weights[j] / w_sum))
+            w = max(1.25, avail_cm * (weights[j] / w_sum))
             if align == "c":
                 col_specs.append(rf">{{\centering\arraybackslash}}p{{{w:.2f}cm}}")
             elif align == "r":
@@ -541,21 +543,28 @@ def _render_longtable(caption: str, tbl: TableBlock, note_md: str | None) -> str
         hdr_tex,
         r"\midrule",
         r"\endfirsthead",
-        rf"\multicolumn{{{ncols}}}{{l}}{{\small\bfseries {cap_tex} \textit{{(continued)}}}} \\",
+        rf"\multicolumn{{{ncols}}}{{>{{\raggedright\arraybackslash}}p{{\textwidth}}}}{{\small\bfseries {cap_tex} \textit{{(continued)}}}} \\",
         r"\addlinespace[4pt]",
         r"\toprule",
         hdr_tex,
         r"\midrule",
         r"\endhead",
         r"\midrule",
-        rf"\multicolumn{{{ncols}}}{{r}}{{\scriptsize\itshape Continued on next page}} \\",
+        rf"\multicolumn{{{ncols}}}{{>{{\raggedleft\arraybackslash}}p{{\textwidth}}}}{{\scriptsize\itshape Continued on next page}} \\",
         r"\endfoot",
         r"\bottomrule",
         r"\endlastfoot",
     ]
-    for row in tbl.rows:
+    for row_idx, row in enumerate(tbl.rows):
         padded = [row[j] if j < len(row) else "" for j in range(ncols)]
-        out.append(" & ".join(_render_cell(padded[j]) for j in range(ncols)) + r" \\")
+        is_panel = bool(padded[0].strip()) and all(not c.strip() for c in padded[1:])
+        if is_panel:
+            if row_idx > 0:
+                out.append(r"\addlinespace[4pt]")
+            panel_tex = _convert_inline(padded[0], in_table=True)
+            out.append(rf"\rowcolor{{PanelTint}} \multicolumn{{{ncols}}}{{>{{\raggedright\arraybackslash}}p{{14.8cm}}}}{{{panel_tex}}} \\")
+        else:
+            out.append(" & ".join(_render_cell(padded[j]) for j in range(ncols)) + r" \\")
     out.append(r"\end{longtable}")
     if note_md:
         out.append(rf"\vspace{{-6pt}}\noindent\parbox{{\textwidth}}{{\scriptsize\raggedright {_convert_inline(note_md)}}}\par\vspace{{6pt}}")
@@ -572,8 +581,11 @@ def _render_multipanel_table(
     is_journal_main: bool = True,
 ) -> str:
     """Render a single- or multi-panel journal table with its caption and note in one unified float."""
-    if len(panels) == 1 and len(panels[0][1].rows) >= 28:
-        return _render_longtable(caption, panels[0][1], note_md)
+    if len(panels) == 1:
+        tb0 = panels[0][1]
+        tot_chars0 = sum(_visible_len(c) for r in tb0.rows for c in r) + sum(_visible_len(h) for h in tb0.headers)
+        if (len(tb0.rows) >= 4 and tot_chars0 >= 1400) or len(tb0.rows) >= 16:
+            return _render_longtable(caption, tb0, note_md)
     total_rows = sum(len(tb.rows) + 2 for _, tb in panels)
     float_pos = (
         "p"
@@ -760,7 +772,11 @@ def convert_markdown_to_latex(
             bookmark = _escape_latex_text(_toc_plain_title(htext))
             if level == 1:
                 body.append(
-                    r"\par\vspace{16pt}\needspace{9\baselineskip}"
+                    r"\FloatBarrier"
+                    + "\n"
+                    + r"\par\vspace{16pt}\needspace{9\baselineskip}"
+                    + "\n"
+                    + r"\phantomsection"
                     + "\n"
                     + r"\noindent\rule{\linewidth}{0.85pt}\par\vspace{5pt}"
                     + "\n"
@@ -784,7 +800,11 @@ def convert_markdown_to_latex(
                     raw_short = raw_short[:47].rstrip() + "..."
                 short_hdr = _escape_latex_text(raw_short)
                 body.append(
-                    rf"\section*{{\texorpdfstring{{{tex_h}}}{{{bookmark}}}}}"
+                    r"\FloatBarrier"
+                    + "\n"
+                    + rf"\section*{{\texorpdfstring{{{tex_h}}}{{{bookmark}}}}}"
+                    + "\n"
+                    + r"\phantomsection"
                     + "\n"
                     + rf"\addcontentsline{{toc}}{{section}}{{\texorpdfstring{{{tex_h}}}{{{bookmark}}}}}"
                     + "\n"
@@ -793,6 +813,8 @@ def convert_markdown_to_latex(
             elif level == 3:
                 body.append(
                     rf"\subsection*{{\texorpdfstring{{{tex_h}}}{{{bookmark}}}}}"
+                    + "\n"
+                    + r"\phantomsection"
                     + "\n"
                     + rf"\addcontentsline{{toc}}{{subsection}}{{\texorpdfstring{{{tex_h}}}{{{bookmark}}}}}"
                 )
@@ -895,7 +917,23 @@ def convert_markdown_to_latex(
                 idx += 1
             tbl = TableBlock(caption=pending_table_caption, headers=headers, aligns=aligns, rows=rows)
             pending_table_caption = None
-            body.append(_render_table(tbl))
+            tot_chars = sum(_visible_len(c) for r in rows for c in r) + sum(_visible_len(h) for h in headers)
+            if (len(rows) >= 5 and tot_chars >= 1400) or len(rows) >= 16:
+                note_md = None
+                la_n = idx
+                while la_n < len(lines) and not lines[la_n].strip():
+                    la_n += 1
+                if la_n < len(lines) and re.match(r"^\*Notes?\*\s*:", lines[la_n].strip(), re.I):
+                    note_lines = [lines[la_n].strip()]
+                    la_n += 1
+                    while la_n < len(lines) and lines[la_n].strip() and not lines[la_n].strip().startswith(("#", "|", "---", ">")):
+                        note_lines.append(lines[la_n].strip())
+                        la_n += 1
+                    note_md = " ".join(note_lines)
+                    idx = la_n
+                body.append(_render_longtable(tbl.caption or "", tbl, note_md))
+            else:
+                body.append(_render_table(tbl))
             continue
 
         # Lists (bullet or ordered, supporting nested 2-3 space indented sub-bullets)
@@ -1030,12 +1068,22 @@ def convert_markdown_to_latex(
 \usepackage[hidelinks,bookmarks=true,bookmarksnumbered=false]{{hyperref}}
 \usepackage{{titlesec}}
 \usepackage{{needspace}}
+\usepackage{{placeins}}
 
 \setmainfont{{Palatino}}
 \setmonofont[Scale=0.82]{{Menlo}}
-\setCJKmainfont[AutoFakeBold=2.0,ItalicFont={{Kaiti SC}}]{{Songti SC}}
-\setCJKsansfont{{PingFang SC}}
-\setCJKmonofont{{PingFang SC}}
+\IfFontExistsTF{{Kaiti SC}}{{%
+  \setCJKmainfont[AutoFakeBold=2.0,ItalicFont={{Kaiti SC}}]{{Songti SC}}%
+}}{{%
+  \setCJKmainfont[AutoFakeBold=2.0,AutoFakeSlant=0.2]{{Songti SC}}%
+}}
+\IfFontExistsTF{{PingFang SC}}{{%
+  \setCJKsansfont{{PingFang SC}}%
+  \setCJKmonofont{{PingFang SC}}%
+}}{{%
+  \setCJKsansfont{{Songti SC}}%
+  \setCJKmonofont{{Songti SC}}%
+}}
 \xeCJKsetup{{CJKecglue=\hspace{{0.12em plus 0.04em minus 0.02em}}}}
 \linespread{{{line_spread}}}
 \setlength{{\heavyrulewidth}}{{0.09em}}

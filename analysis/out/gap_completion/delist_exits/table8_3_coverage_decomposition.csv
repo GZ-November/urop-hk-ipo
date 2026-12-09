@@ -1,0 +1,9 @@
+Evidence_Tier,N,Proceeds_HKD_Bn,Share_of_Census_Proceeds_Pct,Note
+1a_Base_Active_Complete_HFQ_DivChain,2115,4914.4,86.84,Continuous quotes with dividend-reinvested HFQ return
+1b_Recov_StillListed_With_DivChain,53,74.17,1.31,475 still-listed quotes with observed dividend uplift
+1c_Recov_StillListed_TR_Eq_PR,227,152.13,2.69,Active/transfer/false-flag continuous series without dividend uplift
+1d_CashMerger_With_PreExit_DivChain,57,86.93,1.54,Buyout/merger + observed pre-delisting dividend chain
+2_CashMerger_ExitConsideration_Only_TR_Eq_PR,105,203.48,3.6,Verified exit consideration lacking interim dividend chain (TR=PR)
+3_Compulsory_Rule601A_ZeroRecovery,222,127.92,2.26,Compulsory listing cancellations assigned 0% recovery
+4_Voluntary_DualListed_Withdrawals,3,79.46,1.4,"0805 Glencore (HK$77.75B global vs HK$2.08B HK), 6488 SBI, 6090 Centurion"
+5_Unresolved_Scenario_Bounded,82,20.75,0.37,Residual deals assigned 0%/50%/100% recovery bounds

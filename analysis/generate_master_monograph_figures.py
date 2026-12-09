@@ -14,6 +14,7 @@ Figures produced:
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
@@ -111,17 +112,44 @@ def build_fig4_1() -> None:
 
 
 def build_fig8_2() -> None:
-    """Blueprint Fig 8.2: Post-IPO Liquidity Decay & Persistent A-H Valuation Wedge."""
-    zom = pd.read_csv(EXT_DIR / "ext_table19a_zombie_ipos_and_amihud_summary.csv")
+    """Fix liquidity decay eras (Monograph Eras I-V) & keep paired N=53 A+H lifecycle consistent."""
+    d_m = pd.read_csv(EXT_DIR / "clean_33y_macro_144a_hibor_panel.csv", low_memory=False)
+    mb = d_m[
+        (d_m["board"] == "Main Board")
+        & (d_m["flag_reverse_split_distortion"] == 0)
+        & (d_m["flag_recycled_or_transferred_ticker"] == 0)
+    ].copy()
+    def _era(yr: int) -> str:
+        if yr <= 1999: return "Era I\n(94–99)"
+        if yr <= 2007: return "Era II\n(00–07)"
+        if yr <= 2017: return "Era III\n(08–17)"
+        if yr <= 2022: return "Era IV\n(18–22)"
+        return "Era V\n(23–26Q3)"
+    mb["era_m"] = mb["cohort_year"].astype(int).apply(_era)
+    lrows = []
+    mc_dir = EXT_DIR.parent / "overview_1994_2026" / "market_cache"
+    for _, r in mb.iterrows():
+        cp = mc_dir / f"{r['stock_code']}_{str(r['listing_date'])[:10]}.json"
+        if not cp.exists(): continue
+        bars = json.loads(cp.read_text())
+        if len(bars) < 60: continue
+        b6 = bars[:min(len(bars), 130)]
+        d1_vol = float(b6[0][5])
+        zeros = sum(1 for b in b6[1:] if float(b[5]) <= 0)
+        tail = b6[max(1, len(b6) - 25):]
+        t_vols = [float(b[5]) for b in tail]
+        t_turns = [float(b[6]) if (len(b) > 6 and b[6] and float(b[6]) > 0) else float(b[2]) * float(b[5]) for b in tail]
+        dec = (np.mean(t_vols) / d1_vol * 100.0) if d1_vol > 0 else np.nan
+        lrows.append({"era_m": r["era_m"], "z": int(zeros > 0), "zom": int(pd.notna(dec) and dec < 5.0), "turn_m": np.mean(t_turns) / 1e6})
+    ldf = pd.DataFrame(lrows)
+    era_order = ["Era I\n(94–99)", "Era II\n(00–07)", "Era III\n(08–17)", "Era IV\n(18–22)", "Era V\n(23–26Q3)"]
+    stats_e = [(e, ldf[ldf["era_m"] == e]) for e in era_order]
+    labels_a = [f"{e}\n(N={len(g)})" for e, g in stats_e]
+    decay_pct = np.array([g["zom"].mean() * 100.0 for _, g in stats_e])
+    zero_pct = np.array([g["z"].mean() * 100.0 for _, g in stats_e])
+    med_to = np.array([g["turn_m"].median() for _, g in stats_e])
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.8, 4.45))
-
-    # Panel (a): 33-Year Main Board Eras (rows 4..7) + Modern Scale Terciles (rows 8..10)
-    mb_rows = zom.iloc[[4, 5, 6, 7]].copy()
-    labels_a = ["Era II\n(N=378)", "Era III\n(N=821)", "Era IV\n(N=575)", "Era V\n(N=334)"]
-    decay_pct = mb_rows["Zombie_95Pct_Decay_Share_Pct"].to_numpy(dtype=float)
-    zero_pct = mb_rows["Any_Zero_Volume_Day_Pct"].to_numpy(dtype=float)
-    med_to = mb_rows["Med_6M_Daily_Turnover_HKDm"].to_numpy(dtype=float)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.9, 4.45))
 
     x = np.arange(len(labels_a))
     w = 0.34
@@ -129,54 +157,52 @@ def build_fig8_2() -> None:
     b2 = ax1.bar(x + w / 2, zero_pct, width=w, color=OCHRE, alpha=0.86, label=">=1 Zero-Volume Trading Day in Months 2–6 (%)")
     for rect in b1:
         h = rect.get_height()
-        ax1.text(rect.get_x() + rect.get_width() / 2, h + 1.3, f"{h:.1f}%", ha="center", va="bottom", fontsize=7.9, fontweight="bold", color=CRIMSON)
+        ax1.text(rect.get_x() + rect.get_width() / 2, h + 1.3, f"{h:.1f}%", ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=CRIMSON)
     for rect in b2:
         h = rect.get_height()
-        ax1.text(rect.get_x() + rect.get_width() / 2, h + 1.3, f"{h:.1f}%", ha="center", va="bottom", fontsize=7.9, color="#7C5810")
+        ax1.text(rect.get_x() + rect.get_width() / 2, h + 1.3, f"{h:.1f}%", ha="center", va="bottom", fontsize=7.6, color="#7C5810")
 
     ax1_r = ax1.twinx()
     ax1_r.spines["top"].set_visible(False)
     ax1_r.grid(False)
     ax1_r.plot(x, med_to, color=NAVY, marker="s", linewidth=2.0, linestyle="--", label="Median Daily Trading Value (HK$M, Right)")
     for xi, tv in zip(x, med_to):
-        dx = -0.18 if xi == 3 else 0.0
-        dy = 1.15
-        ax1_r.text(xi + dx, tv + dy, f"HK${tv:.1f}M/d", ha="center", fontsize=7.8, fontweight="bold", color=NAVY,
+        dx = -0.22 if xi == 4 else 0.0
+        ax1_r.text(xi + dx, tv + 1.15, f"HK${tv:.1f}M/d", ha="center", fontsize=7.5, fontweight="bold", color=NAVY,
                    bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.78))
     ax1_r.set_ylim(0, 21.5)
     ax1_r.set_ylabel("Median Month 2–6 Daily Trading Value (HK$ Million)", color=NAVY)
     ax1_r.tick_params(axis="y", colors=NAVY)
 
     ax1.set_xticks(x)
-    ax1.set_xticklabels(labels_a)
-    ax1.set_ylim(0, 104)
+    ax1.set_xticklabels(labels_a, fontsize=8.0)
+    ax1.set_ylim(0, 108)
     ax1.set_ylabel("Share of Main Board IPOs (%)")
     ax1.set_title("(a) Post-IPO Liquidity Decay Across Main Board Eras")
     h1, l1 = ax1.get_legend_handles_labels()
     h2, l2 = ax1_r.get_legend_handles_labels()
-    ax1.legend(h1 + h2, l1 + l2, loc="upper right", fontsize=7.5, frameon=True, framealpha=0.92)
+    ax1.legend(h1 + h2, l1 + l2, loc="upper right", fontsize=7.2, frameon=True, framealpha=0.92)
 
-    # Panel (b): Persistent H-to-A Valuation Discount Across Lifecycle Stages (N = 53/57 A+H IPOs)
     stages = [
-        "IPO Offer\nPrice\n(N = 57)",
         "IPO Offer\n(Paired)\n(N = 53)",
         "Day-1\nMarket Close\n(N = 53)",
         "Pre-Connect\nWindow\n(N = 53)",
         "Post-Connect\n[T_stab+1..D60]\n(N = 53)",
     ]
-    disc_vals = [-36.40, -35.72, -29.38, -28.20, -26.51]
-    bar_cols = [SLATE, SLATE, NAVY, NAVY, TEAL]
+    disc_vals = [-35.72, -29.38, -28.20, -26.51]
+    bar_cols = [SLATE, NAVY, NAVY, TEAL]
     x_b = np.arange(len(stages))
-    bars = ax2.bar(x_b, disc_vals, width=0.54, color=bar_cols, alpha=0.88)
+    ax2.bar(x_b, disc_vals, width=0.50, color=bar_cols, alpha=0.88)
     ax2.axhline(0, color="black", linewidth=0.85)
+    ax2.axhline(-36.40, color="#6B7280", linestyle=":", linewidth=1.1, label="Full N=57 Offer Discount (-36.40%; Pricing N=46: -36.00%)")
     for xi, v in zip(x_b, disc_vals):
-        ax2.text(xi, v - 1.9, f"{v:.2f}%", ha="center", va="top", fontsize=8.2, fontweight="bold", color="#111827")
+        ax2.text(xi, v - 1.7, f"{v:.2f}%", ha="center", va="top", fontsize=8.2, fontweight="bold", color="#111827")
 
     # Annotate primary repricing vs post-Connect non-convergence
     ax2.annotate(
         "Day-1 Secondary Repricing:\n+6.34 pp narrowing (p = 0.0001)",
-        xy=(2, -29.38),
-        xytext=(1.15, -13.5),
+        xy=(1, -29.38),
+        xytext=(0.15, -13.5),
         arrowprops=dict(arrowstyle="->", color=NAVY, lw=1.2),
         fontsize=8.0,
         fontweight="bold",
@@ -185,13 +211,14 @@ def build_fig8_2() -> None:
     )
     ax2.annotate(
         "Post-Connect (100% Auto-Entry):\nDaily trading value +0.307 log-pts (25.8% CCASS),\nyet gap moves only +1.69 pp (p = 0.18)\nunder non-fungibility & 20% div. tax",
-        xy=(4, -26.51),
-        xytext=(2.35, -6.8),
+        xy=(3, -26.51),
+        xytext=(1.45, -6.8),
         arrowprops=dict(arrowstyle="->", color=TEAL, lw=1.2),
         fontsize=7.7,
         color="#134E4A",
         bbox=dict(boxstyle="round,pad=0.32", fc="#F0FDFA", ec=TEAL, lw=0.8),
     )
+    ax2.legend(loc="lower right", fontsize=7.2, frameon=True, framealpha=0.9)
 
     ax2.set_xticks(x_b)
     ax2.set_xticklabels(stages, fontsize=7.9)
@@ -350,19 +377,20 @@ def build_fig9_1() -> None:
         OCHRE, "#9A6B12"
     )
 
-    # Draw proportional ribbons connecting columns
-    # Col 1 -> Col 2
-    _draw_ribbon(ax, c1_x + c1_w, 0.40, 0.86, c2_x, 0.58, 0.88, NAVY, alpha=0.25)      # Primary shares
-    _draw_ribbon(ax, c1_x + c1_w, 0.31, 0.40, c2_x, 0.30, 0.49, TEAL, alpha=0.28)      # Direct fees
-    _draw_ribbon(ax, c1_x + c1_w, 0.25, 0.31, c2_x, 0.08, 0.21, SLATE, alpha=0.24)     # Secondary vendor
+    # Draw crisp dashed conceptual connectors across distinct denominator modules (not continuous single-dollar ribbons)
+    def _arrow(x0: float, y0: float, x1: float, y1: float, col: str) -> None:
+        ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
+                    arrowprops=dict(arrowstyle="->,head_width=0.35,head_length=0.5", color=col, lw=1.8, linestyle="--"), zorder=2)
 
-    # Col 2 -> Col 3
-    _draw_ribbon(ax, c2_x + c2_w, 0.59, 0.87, c3_x, 0.56, 0.87, CRIMSON, alpha=0.23)   # Net proceeds -> Mainland/Overseas
-    _draw_ribbon(ax, c2_x + c2_w, 0.31, 0.48, c3_x, 0.21, 0.44, TEAL, alpha=0.28)      # 50.9% onshore + HK UW share -> HK GDP
-
-    # Col 3 -> Col 4 (Listed stock stays on HKEX -> Recurring engine & Fiscal/Capabilities)
-    _draw_ribbon(ax, c3_x + c3_w, 0.62, 0.82, c4_x, 0.54, 0.84, NAVY, alpha=0.22)      # Listed equity -> Recurring HKEX & Follow-on
-    _draw_ribbon(ax, c3_x + c3_w, 0.22, 0.42, c4_x, 0.16, 0.39, OCHRE, alpha=0.26)     # Onshore ecosystem -> Fiscal & Talent
+    _arrow(c1_x + c1_w, 0.72, c2_x, 0.73, NAVY)
+    _arrow(c1_x + c1_w, 0.40, c2_x, 0.40, TEAL)
+    _arrow(c1_x + c1_w, 0.16, c2_x, 0.15, SLATE)
+    _arrow(c2_x + c2_w, 0.73, c3_x, 0.72, CRIMSON)
+    _arrow(c2_x + c2_w, 0.36, c3_x, 0.34, TEAL)
+    _arrow(c3_x + c3_w, 0.70, c4_x, 0.69, NAVY)
+    _arrow(c3_x + c3_w, 0.30, c4_x, 0.27, OCHRE)
+    ax.text(0.50, 0.915, "Conceptual linkages across four distinct empirical denominators (see sample tags below — not a single-sample accounting identity)",
+            ha="center", va="center", fontsize=7.8, fontweight="bold", color=SLATE)
 
     ax.text(
         0.50, 0.012,
@@ -483,13 +511,13 @@ def build_fig11_1() -> None:
     ax1.set_title("(a) Overseas Cash Trading Value by Origin (CMTS, 2000–2020)")
     ax1.legend(loc="upper left", fontsize=7.3, frameon=True, framealpha=0.94)
 
-    # Panel (b): Southbound Connect Scaling vs Primary Syndicate & SFC AWMAS Benchmarks (zero label overlap)
+    # Panel (b): One-sided Southbound share = (Buy+Sell ADT) / (2 x HKEX Headline Market ADT)
     yrs_b = ["2016", "2018", "2020", "2022", "2024", "2025"]
     x2 = np.arange(len(yrs_b))
     sb_adt = np.array([4.1, 12.7, 24.4, 31.7, 48.2, 121.1])
-    sb_mkt_pct = np.array([6.0, 13.0, 16.0, 23.0, 20.9, 23.0])
+    sb_mkt_pct = np.array([3.1, 5.9, 9.4, 12.7, 18.3, 24.2])
 
-    ax2.bar(x2 - 0.17, sb_adt, width=0.33, color=NAVY, alpha=0.86, label="Southbound Connect ADT (HK$B, Left)")
+    ax2.bar(x2 - 0.17, sb_adt, width=0.33, color=NAVY, alpha=0.86, label="Southbound Connect Buy+Sell ADT (HK$B, Left)")
     for xi, adt in zip(x2, sb_adt):
         ax2.text(xi - 0.17, adt + 2.5, f"{adt:.1f}B", ha="center", va="bottom", fontsize=7.5, fontweight="bold", color=NAVY)
     ax2.set_ylim(0, 152)
@@ -500,16 +528,16 @@ def build_fig11_1() -> None:
     ax2_r = ax2.twinx()
     ax2_r.spines["top"].set_visible(False)
     ax2_r.grid(False)
-    ax2_r.plot(x2 + 0.17, sb_mkt_pct, color=CRIMSON, marker="s", linewidth=2.1, zorder=5, label="Southbound Share of HK Trading Value (%, Right)")
+    ax2_r.plot(x2 + 0.17, sb_mkt_pct, color=CRIMSON, marker="s", linewidth=2.1, zorder=5, label="SB One-Sided Share: ADT / (2x HKEX ADT) (%, Right)")
     ax2_r.axhline(90.8, color="#4C1D95", linestyle=":", linewidth=1.6, label="Era V Deals With a PRC Sponsor (90.8%, Right)")
     ax2_r.axhline(63.0, color=TEAL, linestyle="--", linewidth=1.6, label="SFC AWMAS Non-HK Investor AUM (63.0%, Right)")
 
     # Place % callouts cleanly away from the left-shifted ADT bar labels
-    pct_dx = [+0.20, +0.20, +0.22, +0.22, +0.17, +0.17]
-    pct_dy = [+5.0, +5.2, -5.8, +5.8, -5.8, -5.8]
+    pct_dx = [+0.20, +0.20, +0.20, +0.20, +0.20, +0.18]
+    pct_dy = [+5.0, +5.2, +5.5, +5.8, +5.8, +5.8]
     for xi, sp, dx, dy in zip(x2, sb_mkt_pct, pct_dx, pct_dy):
         ax2_r.text(
-            xi + dx, sp + dy, f"{sp:.1f}%" if sp == 20.9 else f"{sp:.0f}%",
+            xi + dx, sp + dy, f"{sp:.1f}%",
             ha="center", va="center", fontsize=7.6, fontweight="bold", color=CRIMSON,
             bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.88)
         )
