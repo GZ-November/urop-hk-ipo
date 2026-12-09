@@ -1,0 +1,290 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{setspace}
+\doublespacing
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{fancyhdr}
+
+\titleformat{\section}{\normalfont\fontsize{12}{14.4}\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\fontsize{12}{14.4}\itshape\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+
+\captionsetup{font={small,singlespacing},labelfont=bf}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\headheight}{15pt}
+
+\begin{document}
+
+\begin{center}
+\begin{singlespacing}
+{\fontsize{14}{17}\selectfont\bfseries Allocation Rules, Listing Costs, and Post-Listing Returns in Hong Kong IPOs, 1994--2026}\\[5pt]
+{\normalsize ZHU Jia Qi \quad|\quad Course: UROP1100T}\\[2pt]
+{\normalsize Undergraduate Research Opportunities Program, The Hong Kong University of Science and Technology}\\[2pt]
+{\small December 2026 \quad (Census: January 1994 -- September 2026; Secondary Cutoff: November 12, 2026)}
+\end{singlespacing}
+\end{center}
+
+\vspace{2pt}
+\noindent\textbf{Abstract.} This study evaluates how allocation rules, listing expenses, and settlement mechanics shape investor returns across 2,866 ordinary Hong Kong IPOs from 1994 through September 2026, paired with audited 2023--2026 Main Board filings. Underwriting spreads average 2.05\%, yet fixed professional bills push total direct costs to 17.95\% in the smallest quartile versus 3.26\% in the largest. Published 2026 allotment tables show that rationing and margin charges cut a +53.15\% mean debut gain to +1.92\% net on one-lot cash bids and -0.065\% on financed Pool B bids. Twelve-month Main Board excess returns move from +4.91\% at offer to -4.10\% from debut close, while 77.47\% of verified stocks trail offer despite concentrated winners.
+
+\vspace{1pt}
+\noindent\textbf{Keywords:} Hong Kong IPOs; Going-Public Costs; Retail Allocation; Mechanism B; FINI; Long-Run Performance; Stock Connect.
+
+\section{Introduction}
+
+Listing a company in Hong Kong follows statutory exchange rules that differ substantially from U.S. bookbuilding. American underwriters exercise wide discretion over institutional allotments to compensate buyers for valuation feedback (Hanley, 1993; Benveniste and Spindt, 1989). By contrast, Main Board flotations in Hong Kong split new equity into institutional and retail tranches regulated by formal clawback formulas, identity-checked public balloting, six-month cornerstone lockups, and a legal ban against pricing above the printed offer range. Backed by Hong Kong's dollar peg, offshore Common Law holding wrappers, and Chapter 19A H-share governance charters, the exchange connects Mainland Chinese enterprises with convertible offshore equity capital (Stulz, 1999; La Porta et al., 1998).
+
+After 2000, new listings in Hong Kong and the United States moved along opposite paths. Annual U.S. operating-company IPOs fell from 462.3 deals during 1994--1999 to 123.3 across 2000--2025 (Gao, Ritter, and Zhu, 2013; Ritter, 2026). Excluding Growth Enterprise Market (GEM) firms and already-public issuers to match a first-time issuer scope, pure Main Board debuts in Hong Kong expanded 64.3\% across those periods, climbing from 42.7 deals yearly (US\$3.41 billion) to 70.1 deals yearly (US\$20.10 billion), beside 3.7 prior-listed additions and 21.9 GEM listings per year. Cross-country tallies remain approximate because Ritter's (2026) U.S. filter imposes a US\$5 price screen and excludes banks, ADRs, and greenshoe shares. Amid onshore administrative queues and capital controls (Qian, Ritter, and Shao, 2024), the city mobilized HK\$5,659.40 billion in gross ordinary IPO proceeds through September 2026.
+
+Exchange filings in Hong Kong also solve a recurring empirical obstacle (Lowry, Michaely, and Volkova, 2017). Because issuers must publish exact retail fill ratios across application brackets, one can compare small cash bids with leveraged orders inside the same offering while holding offer and debut prices fixed, directly testing how rationing and financing drag separate headline pops from realized subscriber gains (Koh and Walter, 1989; Rock, 1986).
+
+This report synthesizes my UROP work around four questions: how commercial data errors and fixed verification bills affect observed listing costs; how range caps, Practice Note 18 (PN18) clawbacks, and Mechanism B reshape primary allocation and debut turnover; what retail applicants earn once rationing and Fast Interface for New Issuance (FINI) financing charges are deducted; and how entry timing, dividends, skewness, lockups, and Stock Connect govern aftermarket returns. Throughout, I separate filing-verified evidence from correlations affected by issuer mix, bundled policy changes, or short post-reform horizons.
+
+\section{Data Construction, Cleaning, and Listing Costs}
+
+\subsection{Population Census and Vendor-Feed Verification}
+
+I begin with 3,125 gross equity admissions from January 10, 1994 to September 30, 2026. Removing 111 capital-free introductions, 140 GEM-to-Main-Board migrations under Chapters 9A and 9B, and 8 SPACs or non-ordinary trusts produces a census of 2,866 ordinary IPOs (2,289 Main Board raising HK\$5,593.29 billion; 577 GEM raising HK\$66.11 billion). Recorded proceeds cover 2,865 offerings totaling HK\$5,659.40 billion, while the sole unpopulated September 2026 issue (6802.HK, Camsense) was confirmed directly from exchange notices at HK\$682.0 million base proceeds (HK\$784.3 million post-greenshoe). Secondary prices and CCASS holdings run through November 12, 2026.
+
+Table 1 Panel A groups this 33-year census into five regulatory eras spanning early H-shares (1994--1999), HKEX's March 2000 merger, June 2000 self-listing, and state-bank privatizations (2000--2007), peak proceeds and Stock Connect (2008--2017), the April 2018 Chapters 8A, 18A, and 19C reforms (2018--2022), and Chapter 18C, FINI, and Mechanism B (2023--2026Q3). Nested inside the census are two filing-audited microdata sets built from HKEXnews filings: all 226 Main Board offerings across 2025Q1--2026Q3 and a 279-deal retail ballot panel combining 2023 pre-FINI ($N = 53$), 2025 ($N = 113$), and 2026Q1--Q3 ($N = 113$).
+
+Reconciling commercial feeds against prospectuses corrected four systematic defects: recycled tickers and transfers distorting 211 firm histories (chiefly 2000--2017 GEM); 54 unadjusted reverse consolidations that otherwise lift raw Era V Main Board mean Day-1 returns from +29.59\% to +39.12\%; placeholder zero underwriting fees on 999 deals (versus a 3.50\% equal-weighted prospectus mean); and 475 delisted or privatized issuers lacking continuous terminal quotes, creating survivorship bias (Shumway, 1997) addressed via delisting-notice recovery.
+
+\subsection{Direct Listing Costs and Fixed-Fee Regressivity}
+
+Judged strictly by underwriting spreads, Hong Kong looks cheap and avoids the 7\% mid-market clustering observed in U.S. flotations (Abrahamson, Jenkinson, and Jones, 2011; Chen and Ritter, 2000): across 1,758 verified deals, proceeds-weighted spreads average 2.05\%. Incorporating quasi-fixed compliance charges overturns that reading (Ritter, 1987). Sponsors, cross-border counsel, Big-4 auditors, valuers, and printers bill largely fixed fees that decline slowly for smaller deals.
+
+Table 1 Panel B summarizes complete expense schedules for 215 Main Board IPOs in 2025Q1--2026Q3 after excluding one extreme micro-cap outlier (2685.HK, whose bill reached 90.52\% of proceeds); across all 216 complete filings, aggregate expenses equal 4.03\% of the HK\$597.64 billion raised, with non-underwriting bills making up 50.9\%. Between the smallest quartile (median HK\$400.0 million) and the largest (median HK\$4,882.0 million), non-underwriting fees shrink from 14.64\% down to 1.89\%, cutting mean total direct expenses from 17.95\% to 3.26\%. That fixed-cost gradient selects late-stage, institutionally backed firms: among 189 modern issuers with disclosed registers, 91.5\% have venture or private equity investors, held for a median 8.0 years before listing.
+
+\section{Primary Pricing, Allocation Rules, and Retail Payoffs}
+
+\subsection{Range Ceilings, PN18 Clawbacks, and Mechanism B}
+
+Public retail orders open alongside institutional bookbuilding at the upper edge of the printed range, and pricing above that cap requires withdrawing and reissuing the prospectus. None of 1,943 range-priced issues (1,702 Main Board, 241 GEM) priced above range top, compared with 21.4\% in U.S. operating IPOs. Splitting offer-window Hang Seng returns at one trading day before pricing ($T_{\text{price}} - 1$) across 1,727 Main Board deals (pricing-month clustered SEs) reveals asymmetric adjustment: pre-pricing declines pull debut returns down sharply (+1.87 slope, $t = 2.36$), while issuers lower $\log(P_0 / P_{\max})$ only modestly (+0.0053, $t = 2.00$, $N = 997$; post-pricing placebo $t = 0.11$). Post-pricing rallies enter debut gains at +1.59 ($t = 2.07$), consistent with partial adjustment tilted toward sticky downward repricing (Hanley, 1993).
+
+From the February 24, 1998 joint SFC--SEHK statement (codified in PN18 in June 1998) until July 2025, Main Board deals opening at a 10\% retail pool reallocated institutional stock to retail bidders at 15x (to 30\%), 50x (40\%), and 100x (50\%) oversubscription (Vong and Trigueiros, 2017). Across 226 historical deals inside $|z| \le 0.45$ around 15x, retail allocation jumps +20.22 percentage points ($t = 5.07$) while $\log(P_1 / P_0)$ drops -0.247 ($t = -3.08$). Auditing 521 prospectuses ex ante isolates 213 standard-rule offerings with exact count symmetry (106 below, 107 above, binomial $p = 1.000$), preserving a +21.87 pp supply jump and a -0.2612 log-return drop (-0.2820 with covariates; Table 2 Panel C), whereas a pooled non-15x placebo ($N = 239$, up to $N = 99$ inside $|z| \le 3.00$) shows null breaks ($p \ge 0.105$). Because PRC H-share incidence falls 24.04 pp at 15x ($p = 0.009$), deal scale shifts in wider bands, and standard-rule coding inferred waiver absence where no waiver text appeared, the cutoff establishes a mechanical supply shift accompanied by lower debut gains, not a randomized causal slope.
+
+On August 4, 2025, HKEX ended mandatory clawbacks alongside a 40\% institutional bookbuilding floor and revised float rules. Eligible issuers now pick either a scaled 5\%--35\% clawback (Mechanism A) or a fixed 10\%--60\% public pool without automatic clawbacks (Mechanism B). Prospectus text across all 226 modern Main Board deals confirms overwhelming adoption: 148 of 151 eligible non-18C firms (98.0\%) picked Mechanism B, leaving two statutory Mechanism A listings and one bespoke waiver beside 23 separate Chapter 18C tech deals. Regressing outcomes across all 226 deals on a post-reform indicator with predetermined prospectus controls and initial pre-option shares ($G = 21$ month clusters) estimates a -19.28 pp retail-share drop ($t = -10.21$), a -9.82 pp Day-1 volume-to-offer decline ($t = -2.65$; -20.32 pp among $\ge 100\times$ deals, wild cluster bootstrap $p = 0.0144$ per Webb, 2023), and +0.192 higher $\log(P_1 / P_0)$ ($t = 2.71$). Because exchange volume includes repeat intraday trades (Aggarwal, 2003) and Mechanism B arrived jointly with the 40\% floor during a rally, these shifts trace the bundled reform package.
+
+\subsection{FINI Prefunding and Cross-Cycle Ballot Payoffs}
+
+Under legacy T+5 escrow, freezing gross subscription cash transmitted mega-IPO waves into domestic HIBOR spreads (Agarwal, Liu, and Rhee, 2008). Effective November 22, 2023, FINI trimmed average prospectus-to-listing lag from 13.6 days to 9.2 days (pricing-to-listing from 7.1 days to 3.9 days) and ended full clearing-participant escrow lockups. Full-sample 1999--2026 year-FE regressions estimate a -39.6 bp post-FINI reduction ($t = -2.26$) in allotment-week 1-week HIBOR moves, with raw 1-week minus 3-month spreads on $\ge$ HK\$100 billion waves shifting from +6.1 bps to -3.7 bps (Figure 1a); inside 2021--2026 ($N = 526$), the mega-deal interaction is imprecise (+15.60 bps, $p = 0.117$) because mega-waves were scarce in 2022--2023.
+
+Published allotment schedules demonstrate how sharply rationing and financing drag erase headline debut pops (Table 1 Panel C and Figure 1b; Mazouz et al., 2017; Fung, Cheng, and Chan, 2004). Across all 113 Main Board IPOs in 2026Q1--Q3 ($N = 111$ with Pool B), full-fill debut returns average +53.15\% (+52.15\% after 1.0085\% buy levies). For a Pool B minimum-size bid (above HK\$5 million on 90\% FINI margin), ordinary rationing alone reduces returns to +1.07\% at the 2.01\% mean fill (0.11\% median), and crowding into hot deals generates -1.07 pp of negative fill--return covariance, eliminating gross profit before interest (-0.01\% gross). Deducting levies and 3-day 3.80\% p.a. margin leaves -0.06\% per dollar applied (-0.56\% on 10\% cash equity); under deal-specific 1-month HIBOR, actual holding days (mean 4.42), a HK\$100 fee, and 0.1385\% selling charges, Pool B averages -0.065\% per dollar applied (-0.65\% on equity; mean loss HK\$5,384, median -HK\$916; flat-fee margin averages -0.035\%, median +HK\$756).
+
+Single-lot cash orders keep positive expected rates because HKEX tables prioritize one-lot bids (10.78\% mean and 3.00\% median fill). In 2026, one-lot tickets (median HK\$4,358) earn +1.97\% baseline (+1.92\% detailed; +1.75\% when cash locks at $P_{\max}$), or HK\$79 mean and HK\$19 median expected profit per bid alongside an 89.22\% mean zero-allotment chance; ten-lot bids fall to +0.31\% detailed. Negative Pool B returns recur in every prior cycle (Table 1 Panel C: -2.06\% applied in pre-FINI 2023; -0.70\% and -0.69\% across 2025 regimes). Across all 279 pooled offerings, Pool B accounts supply 61.31\% of public demand on winners ($N = 199$) versus 47.08\% on losers ($t = 5.10$). Benchmarked against Pool A fill parity, differential Pool B selectivity accounts for 52.0\% of its covariance drag in 2023 and 56.8\% in 2025 (44.6\% pooled), while common-heat crowding accounts for 105.0\% in 2026 (Rock, 1986). Without private account IDs, tranche totals cannot separate informed buyers from broker-aggregated retail orders.
+
+\section{Long-Horizon Returns, Lockups, and Segmentation}
+
+\subsection{Entry Price, Factor Alphas, and Lifetime Skewness}
+
+Multi-year IPO returns hinge on entry timing, dividends, and weighting (Ritter, 1991; Fama, 1998; Barber and Lyon, 1997; Lyon, Barber, and Tsai, 1999). Because official Hang Seng total-return data do not span all 33 years, Table 2 Panel A evaluates 12-month buy-and-hold abnormal returns (BHAR) using an estimated dividend-reinvested Hang Seng series alongside the price index and seasoned size-matched controls ($>36$ months listed). Among 1,976 matured Main Board listings, equal-weighted 12-month BHAR over that dividend-reinvested benchmark shifts from +4.91\% (proceeds-weighted +9.27\%, assuming full allotment) at $P_0$ to -4.10\% ($t_{\text{SA}} = -2.57$, month-clustered $t = -2.05$) from debut close $P_1$. Omitting dividends hides the deficit at -0.58\%, whereas size-matching widens it to -5.55\% ($t_{\text{SA}} = -3.44$). Main Board cohorts stayed near benchmark across 1994--2017 before severe shortfalls in 2018--2022 (-6.13\%) and 2023--2026Q3 (-22.25\%) drove the pooled lag (Figure 2a), while GEM trails at -16.56\% dividend-reinvested and -19.50\% size-matched ($N = 377$).
+
+Seasoned-equity calendar-time regressions remove cross-sectional event clustering (Carhart, 1997; Fama and French, 1993). Over 1994--2026Q3 ($T = 391$ months), $\sqrt{N_t}$-weighted least-squares (WLS) three-factor Main Board alphas are negative under equal weights (-0.651\% per month at 12M, $t = -2.11$; -0.625\% at 36M) yet statistically zero under proceeds weights (-0.080\% per month at 36M). Over 2001--2026Q3 ($T = 303$, HAC-6 SEs), adding local book-to-market (HML) and zero-return illiquidity factors brings Main Board 5F alphas inside zero-spanning confidence intervals (-0.407\% per month EW; -0.063\% per month PW), noting HML sensitivity to historical market-cap reconstruction. GEM records steep negative alphas across every multi-factor model (5F WLS: -1.270\% per month at 12M; -1.142\% at 36M).
+
+Through November 12, 2026, terminal payoffs exhibit acute Bessembinder (2018) skewness (Table 2 Panel B and Figure 2b). Among 2,117 split-verified IPOs (2,116 with recorded proceeds), 77.47\% sit below offer (90.85\% on GEM) with a -63.20\% median price return (-59.21\% to -75.71\% across delisting bounds). Aggregate net tranche appreciation still totals +HK\$3,705.5 billion (+HK\$3,718.6 billion Main Board; -HK\$13.2 billion GEM) because 21 top-percentile firms generate 73.77\% of positive gains, led by Tencent (+HK\$1,093.2 billion). Verified terminal wealth equals 1.57x the Hang Seng price index despite only 20.8\% of individual stocks beating it. Restoring dividend symmetry ($N = 2,115$) yields 1.306x against the estimated dividend-reinvested benchmark (1.187x excluding Tencent). Recovering 408 of 475 unquoted delistings alongside 259 of 274 excluded histories expands coverage to 2,864 deals (89.68\% of proceeds with observed dividend chains; 10.32\% combining exit-consideration proxies, 222 Rule 6.01A zero-recovery cancellations, 3 overseas withdrawals led by Glencore, and 82 unresolved residuals at 0.37\% of proceeds), putting conditional near-census wealth ratios across reinvestment and Glencore conventions at 1.225--1.260x (1.083--1.116x excluding Tencent and AIA).
+
+\subsection{Jurisdictional Lockups and Stock Connect Segmentation}
+
+Legal domicile splits insider lockup calendars: Cayman issuers typically free cornerstone and pre-IPO stock together at six months (Field and Hanka, 2001), while PRC Company Law Article 160 holds pre-IPO domestic shares of H-share firms for one year as cornerstones unlock at Day +180 (Brav and Gompers, 2003). Across 123 matured 2025--2026 deals (Table 2 Panel C), Cayman Day +180 $\text{CAR}(-20, +20)$ against HSI-TR averages -22.67\% versus -5.36\% for H-shares (-17.31 pp gap, $t = -2.39$; -15.03 pp vs. five matched peers, $N = 102$, $p = 0.079$), with an insignificant Day +120 placebo (+2.57 pp). Falsification checks overturn an expiry-day sell-off: Cayman firms continue lagging by -15.43 pp at Day +240 ($p = 0.028$), 12M-minus-6M paired differences across 64 matured issuers are null (+6.91 pp, $p = 0.521$), and Day +180 returns do not covary with cornerstone lockup share (+2.53 pp per 10 percentage points, $p = 0.266$), pointing to ongoing issuer-mix drift.
+
+Southbound Stock Connect raises liquidity without unifying cross-border prices (Jia, Wang, and Xiong, 2017; Froot and Dabora, 1999). Non-A+H Connect entrants post +1.52 log-point higher trading value ($t = 11.91$), yet local balance fails at the HK\$5.0 billion index gate (Day-1 returns jump +91.5 pp). Comparing automatic A+H entrants against non-A+H controls around stabilization expiry ($N = 219$, two-way fixed effects) estimates +0.307 log points in daily trading value ($t = 3.32$; +0.294 with greenshoe control), with a mild pre-trend (+0.044/day, $p = 0.043$). Realigning 39 complete-window A+H deals to archived official Connect dates lifts the common-sample estimate from +0.442 (pre-trend $p = 0.031$) to +0.638 (pre-trend $p = 0.399$), corroborated by 25.78\% mean Southbound CCASS ownership of H-share stock. Non-fungibility preserves segmentation: 2025--2026 A+H issues price at a -36.4\% offer discount ($N = 57$), narrow to -29.4\% on Day 1, and move insignificantly after Connect admission (-28.20\% pre vs. -26.51\% post, $p = 0.179$; +2.32 pp, $p = 0.140$ on official dates).
+
+\section{Limitations and Conclusion}
+
+Three boundaries frame follow-up work: historical share tables mix base and post-greenshoe totals on roughly 114 older records; only 64 modern issuers reached Day +365 before November 2026 while historical PN18 clauses still require positive-text verification; and replacing estimated Hang Seng dividend series and stabilization proxies with official daily total-return feeds and exchange inclusion calendars will sharpen long-horizon and Connect inference.
+
+Overall, 33 years of reconciled filings show how Hong Kong's rules allocate costs and returns. Low underwriting spreads (2.05\%) conceal fixed compliance bills that push total direct costs to 17.95\% for small entrants. Published ballot tables confirm that rationing and margin charges eliminate scalable debut profits for Pool B bidders (-0.065\% net in 2026, negative across every regime since 2023), leaving positive expected returns only in non-scalable one-lot cash bids (+1.92\%, median gain HK\$19). Main Board long-run performance hinges on entry timing and weights (+4.91\% from offer vs. -4.10\% from debut close over one year; zero-spanning proceeds-weighted alphas), GEM lags across all multi-factor benchmarks, and lifetime wealth concentrates in 21 top issuers while 77.47\% of verified stocks trade below offer. Reforms such as Mechanism B and Stock Connect redirect allocation and volume, while issuer composition and cross-border non-fungibility sustain lockup drift and persistent A+H discounts.
+
+\vspace{2pt}
+\section*{References}
+\begin{singlespacing}
+{\scriptsize\setlength{\parskip}{0.7pt}
+\noindent\hangindent=1.5em Abrahamson, M., Jenkinson, T., \& Jones, H. (2011). Why don't U.S. issuers demand European fees for IPOs? \textit{The Journal of Finance}, 66(6), 2055--2082.\par
+\noindent\hangindent=1.5em Agarwal, S., Liu, C., \& Rhee, S. G. (2008). Investor demand for IPOs and aftermarket performance: Evidence from the Hong Kong stock market. \textit{Journal of International Financial Markets, Institutions and Money}, 18(2), 176--190.\par
+\noindent\hangindent=1.5em Aggarwal, R. (2003). Allocation of initial public offerings and flipping activity. \textit{Journal of Financial Economics}, 68(1), 111--135.\par
+\noindent\hangindent=1.5em Barber, B. M., \& Lyon, J. D. (1997). Detecting long-run abnormal stock returns: The empirical power and specification of test statistics. \textit{Journal of Financial Economics}, 43(3), 341--372.\par
+\noindent\hangindent=1.5em Benveniste, L. M., \& Spindt, P. A. (1989). How investment bankers determine the offer price and allocation of new issues. \textit{Journal of Financial Economics}, 24(2), 343--361.\par
+\noindent\hangindent=1.5em Bessembinder, H. (2018). Do stocks outperform Treasury bills? \textit{Journal of Financial Economics}, 129(3), 440--457.\par
+\noindent\hangindent=1.5em Brav, A., \& Gompers, P. A. (2003). The role of lockups in initial public offerings. \textit{The Review of Financial Studies}, 16(1), 1--29.\par
+\noindent\hangindent=1.5em Carhart, M. M. (1997). On persistence in mutual fund performance. \textit{The Journal of Finance}, 52(1), 57--82.\par
+\noindent\hangindent=1.5em Chen, H.-C., \& Ritter, J. R. (2000). The seven percent solution. \textit{The Journal of Finance}, 55(3), 1105--1131.\par
+\noindent\hangindent=1.5em Fama, E. F. (1998). Market efficiency, long-term returns, and behavioral finance. \textit{Journal of Financial Economics}, 49(3), 283--306.\par
+\noindent\hangindent=1.5em Fama, E. F., \& French, K. R. (1993). Common risk factors in the returns on stocks and bonds. \textit{Journal of Financial Economics}, 33(1), 3--56.\par
+\noindent\hangindent=1.5em Field, L. C., \& Hanka, G. (2001). The expiration of IPO share lockups. \textit{The Journal of Finance}, 56(2), 471--500.\par
+\noindent\hangindent=1.5em Froot, K. A., \& Dabora, E. M. (1999). How are stock prices affected by the location of trade? \textit{Journal of Financial Economics}, 53(2), 189--216.\par
+\noindent\hangindent=1.5em Fung, J. K. W., Cheng, L. T. W., \& Chan, K. C. (2004). The impact of the costs of subscription on measured IPO returns: The case of Asia. \textit{Journal of Corporate Finance}, 10(3), 459--465.\par
+\noindent\hangindent=1.5em Gao, X., Ritter, J. R., \& Zhu, Z. (2013). Where have all the IPOs gone? \textit{Journal of Financial and Quantitative Analysis}, 48(6), 1663--1692.\par
+\noindent\hangindent=1.5em Hanley, K. W. (1993). The underpricing of initial public offerings and the partial adjustment phenomenon. \textit{Journal of Financial Economics}, 34(2), 231--250.\par
+\noindent\hangindent=1.5em Jia, C., Wang, Y., \& Xiong, W. (2017). Market segmentation and differential reactions of local and foreign investors to analyst recommendations. \textit{The Review of Financial Studies}, 30(9), 2972--3008.\par
+\noindent\hangindent=1.5em Koh, F., \& Walter, T. (1989). A direct test of Rock's model of the pricing of unseasoned issues. \textit{Journal of Financial Economics}, 23(2), 251--272.\par
+\noindent\hangindent=1.5em La Porta, R., Lopez-de-Silanes, F., Shleifer, A., \& Vishny, R. W. (1998). Law and finance. \textit{Journal of Political Economy}, 106(6), 1113--1155.\par
+\noindent\hangindent=1.5em Lowry, M., Michaely, R., \& Volkova, E. (2017). Initial public offerings: A synthesis of the literature and directions for future research. \textit{Foundations and Trends in Finance}, 11(3--4), 154--320.\par
+\noindent\hangindent=1.5em Lyon, J. D., Barber, B. M., \& Tsai, C.-L. (1999). Improved methods for tests of long-run abnormal stock returns. \textit{The Journal of Finance}, 54(1), 165--201.\par
+\noindent\hangindent=1.5em Mazouz, K., Mohamed, A., Saadouni, B., \& Yin, S. (2017). Clawback provision and underpricing in Hong Kong IPOs. \textit{Journal of Corporate Finance}, 45, 297--311.\par
+\noindent\hangindent=1.5em Qian, Y., Ritter, J. R., \& Shao, X. (2024). Initial public offerings Chinese style. \textit{Journal of Financial and Quantitative Analysis}, 59(1), 1--38.\par
+\noindent\hangindent=1.5em Ritter, J. R. (1987). The costs of going public. \textit{Journal of Financial Economics}, 19(2), 269--281.\par
+\noindent\hangindent=1.5em Ritter, J. R. (1991). The long-run performance of initial public offerings. \textit{The Journal of Finance}, 46(1), 3--27.\par
+\noindent\hangindent=1.5em Ritter, J. R. (2026). \textit{Initial public offerings: Updated statistics}. University of Florida, Warrington College of Business.\par
+\noindent\hangindent=1.5em Rock, K. (1986). Why new issues are underpriced. \textit{Journal of Financial Economics}, 15(1--2), 187--212.\par
+\noindent\hangindent=1.5em Shumway, T. (1997). The delisting bias in CRSP data. \textit{The Journal of Finance}, 52(1), 327--340.\par
+\noindent\hangindent=1.5em Stulz, R. M. (1999). Globalization, corporate finance, and the cost of capital. \textit{Journal of Applied Corporate Finance}, 12(3), 8--25.\par
+\noindent\hangindent=1.5em Vong, A. P. I., \& Trigueiros, D. (2017). Evidence on the effect of ``claw-back'' provisions on IPO share allocation and underpricing in Hong Kong. \textit{Applied Economics}, 49(51), 5231--5244.\par
+\noindent\hangindent=1.5em Webb, M. D. (2023). Reworking wild bootstrap-based inference for clustered errors. \textit{Canadian Journal of Economics}, 56(3), 839--858.\par}
+\end{singlespacing}
+
+\clearpage
+\begin{table}[p]
+\centering
+\singlespacing
+\scriptsize
+\caption{Five-Era HKEX Ordinary IPO Census, Going-Public Direct Costs, and Cross-Cycle Retail Ballot Payoffs}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+\multicolumn{9}{l}{\textbf{Panel A: Ordinary Operating-Company IPO Volume, Gross Proceeds, and Clean Day-1 Returns (1994--2026Q3)}} \\
+\midrule
+Era & MB $N$ & GEM $N$ & Gross Proceeds (HK\$B) & MB EW IR & MB PW IR & MB Med. IR & MB Break Rate & GEM EW IR \\
+\midrule
+I: 1994--1999 & 256 & 7 & 161.41 & +15.77\% & +9.95\% & +4.50\% & 32.6\% & +37.0\% \\
+II: 2000--2007 & 397 & 225 & 1,158.06 & +11.70\% & +14.51\% & +5.85\% & 24.9\% & +24.2\% \\
+III: 2008--2017 & 693 & 240 & 2,101.64 & +8.01\% & +4.78\% & +1.59\% & 38.2\% & +291.2\% \\
+IV: 2018--2022 & 582 & 99 & 1,429.77 & +11.50\% & +14.44\% & +0.31\% & 40.9\% & +20.8\% \\
+V: 2023--2026Q3 & 361 & 6 & 808.53 & +29.59\% & +21.68\% & +5.00\% & 31.1\% & +51.3\% \\
+\textbf{Census Total} & \textbf{2,289} & \textbf{577} & \textbf{5,659.40} & \textbf{+13.80\%} & \textbf{+11.82\%} & \textbf{+2.50\%} & \textbf{35.1\%} & \textbf{+136.6\%} \\
+\bottomrule
+\end{tabular}%
+}
+
+\vspace{10pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+\multicolumn{8}{l}{\textbf{Panel B: Direct Going-Public Cost Decomposition by Gross Proceeds Quartile (2025Q1--2026Q3, $N = 215$)}} \\
+\midrule
+Proceeds Quartile & $N$ & Med. Proceeds (HK\$M) & Med. Expense (HK\$M) & UW Spread (\%) & Non-UW Bills (\%) & Mean All-In (\%) & Med. All-In (\%) \\
+\midrule
+Q1: Smallest ($<$P25) & 54 & 400.0 & 56.4 & 3.31\% & 14.64\% & 17.95\% & 16.50\% \\
+Q2: Lower-Mid (P25--P50) & 54 & 787.6 & 78.2 & 2.98\% & 7.32\% & 10.30\% & 10.20\% \\
+Q3: Upper-Mid (P50--P75) & 53 & 1,639.0 & 105.4 & 2.52\% & 4.18\% & 6.68\% & 6.55\% \\
+Q4: Largest ($>$P75) & 54 & 4,882.0 & 169.2 & 1.37\% & 1.89\% & 3.26\% & 2.82\% \\
+\textbf{All Matched IPOs} & \textbf{215} & \textbf{1,100.0} & \textbf{89.1} & \textbf{2.55\%} & \textbf{7.02\%} & \textbf{9.56\%} & \textbf{7.97\%} \\
+\bottomrule
+\end{tabular}%
+}
+
+\vspace{10pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+\multicolumn{6}{l}{\textbf{Panel C: Cross-Cycle Retail Ballot Payoff Decomposition (Unified Detailed-Cost Rule, 2023--2026Q3)}} \\
+\midrule
+Regime & Strategy / Tier & $N$ & Mean Fill (Med.) & Fill--Ret. Cov. & Net Return Applied (10\% Cash) \\
+\midrule
+2023 Pre-FINI (7.68d, 4.35\% HIBOR) & Pool A 1-Lot / Pool B ($\ge$HK\$5M) & 53 / 47 & 55.52\% / 44.49\% & -3.10 / -4.13 pp & -1.31\% / -2.06\% (-20.55\%) \\
+2025 Pre-Aug PN18 (4.52d, 2.12\% HIBOR) & Pool A 1-Lot / Pool B ($\ge$HK\$5M) & 52 / 51 & 31.27\% / 11.03\% & -3.13 / -2.08 pp & +0.71\% / -0.70\% (-7.03\%) \\
+2025 Post-Aug Mech. B (4.78d, 3.12\% HIBOR) & Pool A 1-Lot / Pool B ($\ge$HK\$5M) & 54 / 54 & 9.27\% / 3.22\% & -3.89 / -2.34 pp & +0.94\% / -0.69\% (-6.92\%) \\
+2026Q1--Q3 Census (4.42d, 2.69\% HIBOR) & Pool A 1-Lot Cash (Med. HK\$4,358) & 113 & 10.78\% (3.00\%) & -3.65 pp & +1.92\% (+1.97\% baseline) \\
+2026Q1--Q3 Census (4.42d, 2.69\% HIBOR) & Pool A 10-Lot Cash & 113 & 3.54\% (0.86\%) & -1.49 pp & +0.31\% (+0.35\% baseline) \\
+2026Q1--Q3 Census (4.42d, 2.69\% HIBOR) & Pool B Min.-Size (90\% FINI Margin) & 111 & 2.01\% (0.11\%) & -1.07 pp & -0.065\% (-0.65\% on 10\% cash) \\
+\bottomrule
+\end{tabular}%
+}
+\par\medskip
+\begin{minipage}{\textwidth}
+\footnotesize\textit{Notes:} Panel A excludes 259 non-ordinary admissions (140 GEM transfers, 111 introductions, 8 SPACs/trusts); gross proceeds cover 2,865 recorded deals (6802.HK verified separately at HK\$682.0M base / HK\$784.3M post-greenshoe). Clean Day-1 returns remove recycled tickers and reverse-split distortions. Panel B trims one extreme micro-cap outlier (2685.HK at 90.52\%); all 216 complete schedules total HK\$24.08B on HK\$597.64B raised (4.03\%). Panel C applies statutory buy levies (1.0085\%), selling costs (0.1685\% pre-Nov 17, 2023; 0.1385\% thereafter), a HK\$100 fee, and deal-specific 1M HIBOR over actual holding days; baseline 2026 figures apply 1.0085\% buy levies plus 3-day 3.80\% p.a. margin.
+\end{minipage}
+\end{table}
+
+\clearpage
+\begin{table}[p]
+\centering
+\singlespacing
+\scriptsize
+\caption{Long-Horizon Returns, Lifetime Wealth Skewness, and Microstructure Diagnostics (1994--2026Q3)}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+\multicolumn{8}{l}{\textbf{Panel A: Same-Sample One-Year BHARs ($P_0$ vs. $P_1$) and Seasoned HKEX Calendar-Time WLS Alphas}} \\
+\midrule
+Board / Portfolio & $N$ or $T$ & $P_0$ Div.-HSI BHAR & $P_1$ Div.-HSI BHAR ($t_{\text{SA}}$) & $P_1$ Size BHAR ($t_{\text{SA}}$) & 3F WLS $\alpha$ ($t$) & 4F (+HML) $\alpha$ & 5F (+LIQ) $\alpha$ \\
+\midrule
+MB Matured 1Y (1994--2026Q3) & $N=1,976$ & +4.91\% & -4.10\% (-2.57) & -5.55\% (-3.44) & --- & --- & --- \\
+GEM Matured 1Y (1999--2026Q3) & $N=377$ & +53.67\% & -16.56\% (-2.68) & -19.50\% (-3.02) & --- & --- & --- \\
+MB 12M EW (1994--2026Q3) & $T=391$ & --- & --- & --- & -0.651\% (-2.11) & --- & --- \\
+MB 36M PW (1994--2026Q3) & $T=391$ & --- & --- & --- & -0.080\% (-0.28) & --- & --- \\
+MB 12M EW (2001--2026Q3) & $T=303$ & --- & --- & --- & -0.653\% (-1.69) & -0.405\% (-1.10) & -0.407\% (-1.11) \\
+MB 12M PW (2001--2026Q3) & $T=303$ & --- & --- & --- & -0.385\% (-0.82) & -0.058\% (-0.13) & -0.063\% (-0.14) \\
+GEM 12M EW (2001--2026Q3) & $T=183$ & --- & --- & --- & -1.942\% (-3.45) & -1.250\% (-2.17) & -1.270\% (-2.29) \\
+GEM 36M EW (2001--2026Q3) & $T=258$ & --- & --- & --- & -1.471\% (-3.10) & -1.157\% (-2.69) & -1.142\% (-2.79) \\
+\bottomrule
+\end{tabular}%
+}
+
+\vspace{10pt}
+{\setlength{\tabcolsep}{6.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+\multicolumn{8}{l}{\textbf{Panel B: Bessembinder Lifetime Price-Appreciation Skewness Through November 12, 2026}} \\
+\midrule
+Universe & Verified $N$ & Mean Ret. & Med. Ret. & Below $P_0$ & Lost $\ge 80\%$ & Net Gain (HK\$B) & Top 1\% Share \\
+\midrule
+All Verified IPOs & 2,117 & +50.36\% & -63.20\% & 77.47\% & 34.44\% & +3,705.5 & 73.77\% \\
+Main Board & 1,833 & +66.97\% & -58.15\% & 75.40\% & 30.93\% & +3,718.6 & 71.07\% \\
+GEM & 284 & -56.83\% & -84.41\% & 90.85\% & 57.04\% & -13.2 & 50.65\% \\
+\bottomrule
+\end{tabular*}}
+
+\vspace{10pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+\multicolumn{6}{l}{\textbf{Panel C: Primary Allocation, Lockup Falsification, and Stock Connect Event-Study Estimates}} \\
+\midrule
+Empirical Design & Outcome / Contrast & $N$ & Estimate & $t$-Stat & Diagnostic / Caveat \\
+\midrule
+PN18 15x Ex-Ante ($|z|\le 0.45$) & Retail Jump / $\log(P_1/P_0)$ & 213 & +21.87 pp / -0.2612 & +5.57 / -3.11 & $p_{\text{bin}}=1.000$; H-share -24.04 pp \\
+Non-15x Pooled Placebo ($|z|\le 3.0$) & Retail Jump / $\log(P_1/P_0)$ & 99 & Null & --- & FS $p\ge 0.151$, RF $p\ge 0.105$ \\
+Aug 2025 Reform (Predet. Ctrls) & Retail / Vol.-to-Offer / $\log$IR & 226 & -19.28 pp / -9.82 pp / +0.192 & -10.21 / -2.65 / +2.71 & $G=21$; joint reform package \\
+FINI T+2 (1999--2026 / 2021--26) & $\Delta$1W HIBOR / $\ge$HK\$100B DiD & 1,700 / 526 & -39.6 bp / +15.60 bp & -2.26 / +1.57 & Narrow regime $p=0.117$ \\
+Lockup Day +180 vs. +240 Placebo & Cayman minus H-Share CAR & 123 / 134 & -17.31 pp / -15.43 pp & -2.39 / -2.25 & Day +365 paired +6.91 pp ($p=0.521$) \\
+A+H Connect Panel DiD ($T_{\text{stab}}+1$) & Log Daily Trading Value & 219 & +0.307 (+0.638 official $N=39$) & +3.32 (+5.98) & Pre-trend $p=0.043$ ($p=0.399$ official) \\
+A+H Discount Around Connect & Pre (-28.20\%) to Post (-26.51\%) & 53 & +1.69 pp (+2.32 pp official) & +1.36 (+1.48) & $p=0.179$ ($p=0.140$ official) \\
+\bottomrule
+\end{tabular}%
+}
+\par\medskip
+\begin{minipage}{\textwidth}
+\footnotesize\textit{Notes:} Panel A reports 1\%--99\% winsorized BHARs against the estimated dividend-reinvested Hang Seng benchmark and seasoned size-matched controls (month-clustered Main Board $t = -2.05$ div.-reinv., $-2.86$ size); calendar-time WLS alphas weight months by $\sqrt{N_t}$ (1994--2026 uses HC3 SEs; 2001--2026 uses 6-lag Newey--West HAC SEs). Panel B tracks split-verified terminal prices (2,116 with recorded proceeds); near-census dividend-reinvested wealth ratios across $N = 2,864$ span 1.225--1.260x (1.083--1.116x excluding Tencent and AIA). Panel C summarizes pre-specified diagnostics and identification caveats discussed in Sections 3--4.
+\end{minipage}
+\end{table}
+
+\clearpage
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.99\textwidth]{../overview_paper/figures/journal_fig7.pdf}
+\caption{Interbank funding spreads around FINI implementation (1999--2026, Panel a) and the three-step 2026 Main Board retail ballot payoff decomposition ($N = 113$; $N = 111$ carrying Pool B, Panel b), comparing constant-fill gross returns, actual-schedule gross returns after fill--return covariance, and net returns per dollar applied for.}
+\end{figure}
+
+\vspace{6pt}
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.99\textwidth]{../overview_paper/figures/journal_fig8.pdf}
+\caption{Main Board one-year buy-and-hold abnormal returns from first-day close across five eras under price-only, estimated dividend-reinvested, and seasoned size-matched benchmarks ($N = 1,976$, Panel a), alongside cumulative offered-tranche price-appreciation concentration across 2,117 split-verified IPOs through November 12, 2026 (Panel b).}
+\end{figure}
+
+\end{document}

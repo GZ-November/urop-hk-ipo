@@ -34,7 +34,7 @@ OUT_MASTER = ROOT / "out" / "master"
 
 
 def parse_date(v: Any) -> Optional[dt.date]:
-    """安全解析日期对象。"""
+    """安全解析日期对象；若含多行重发日期，取最后一个有效日期。"""
     if v is None:
         return None
     if isinstance(v, dt.datetime):
@@ -42,7 +42,12 @@ def parse_date(v: Any) -> Optional[dt.date]:
     if isinstance(v, dt.date):
         return v
     s = str(v).strip()
-    for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%Y/%m/%d", "%d-%m-%Y"):
+    if "\n" in s or "\r" in s:
+        parsed_parts = [parse_date(part) for part in re.split(r"[\r\n]+", s) if part.strip()]
+        parsed_parts = [p for p in parsed_parts if p is not None]
+        if parsed_parts:
+            return parsed_parts[-1]
+    for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%Y/%m/%d", "%d-%m-%Y", "%d/%m/%y", "%d-%m-%y"):
         try:
             return dt.datetime.strptime(s[:10], fmt).date()
         except ValueError:
@@ -91,6 +96,9 @@ def load_nlr_candidates(filepath: Path, cohort_year: int, board: str = "main") -
                     value = cell.value
                     if cell.ctype == xlrd.XL_CELL_DATE:
                         value = xlrd.xldate_as_datetime(value, wb.datemode)
+                        # HKEX 2000.xls stored DD/MM/YY text as US-locale MM/DD/YY serials when day<=12.
+                        if filepath.name == "2000.xls" and col_index in (3, 4) and value.day <= 12:
+                            value = dt.date(value.year, value.day, value.month)
                     values.append(value)
                 rows.append(tuple(values))
         finally:
@@ -158,13 +166,20 @@ def load_nlr_candidates(filepath: Path, cohort_year: int, board: str = "main") -
             if curr:
                 candidates.append(curr)
             norm_code = clean_code(code_raw)
+            p_parsed = parse_date(p_date)
+            l_parsed = parse_date(l_date)
+            # Verified official HKEX corrections for Excel source typos in 2003.xls & NLR2015_Eng.xls
+            if norm_code == "2348.HK" and l_parsed == dt.date(2003, 11, 7):
+                l_parsed = dt.date(2003, 7, 11)
+            if norm_code == "6866.HK" and p_parsed == dt.date(2015, 12, 30):
+                p_parsed = dt.date(2014, 12, 30)
             curr = {
                 "file_no": file_no,
                 "raw_code": str(code_raw).strip(),
                 "stock_code": norm_code,
                 "company_name": str(name_raw or "").strip(),
-                "prospectus_date": parse_date(p_date),
-                "listing_date": parse_date(l_date),
+                "prospectus_date": p_parsed,
+                "listing_date": l_parsed,
                 "cohort_year": cohort_year,
                 "sponsors": str(sponsor or "").strip(),
                 "auditor": str(accountant or "").strip(),

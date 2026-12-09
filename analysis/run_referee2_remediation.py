@@ -819,17 +819,20 @@ def run_module3_wealth_and_ushk() -> None:
     t3 = pd.DataFrame(eq_rows)
     t3.to_csv(EXT_DIR / "remed_table3_wealth_horizons_and_bounds.csv", index=False)
 
-    # Panel 3B: Pure Main Board First-Time IPOs (excluding GEM & A+H) vs US Ritter
+    # Panel 3B: Pure Main Board First-Time IPOs (excluding prior A-share & prior overseas) vs US Ritter
     us_hk = pd.read_csv(OV_DIR / "table5_us_hk_parallel_clean_1994_2026.csv")
-    d33["is_ah_bool"] = d33["is_ah"].fillna(False).astype(bool)
-    pure_mb = d33[(d33["board"] == "Main Board") & (~d33["is_ah_bool"])].copy()
-    ah_mb = d33[(d33["board"] == "Main Board") & (d33["is_ah_bool"])].copy()
+    if "is_first_time_ipo" in d33.columns:
+        ft_flag = d33["is_first_time_ipo"].fillna(True).astype(bool)
+    else:
+        ft_flag = ~d33["is_ah"].fillna(False).astype(bool)
+    pure_mb = d33[(d33["board"] == "Main Board") & ft_flag].copy()
+    prior_mb = d33[(d33["board"] == "Main Board") & (~ft_flag)].copy()
 
     yr_pure = pure_mb.groupby("list_year").agg(
         HK_PureMB_FirstTime_N=("stock_code", "count"),
         HK_PureMB_Proceeds_HKD_Bn=("proceeds_bn", "sum"),
     ).reset_index().rename(columns={"list_year": "Year"})
-    yr_ah = ah_mb.groupby("list_year").agg(
+    yr_ah = prior_mb.groupby("list_year").agg(
         HK_AH_AlreadyListed_N=("stock_code", "count"),
         HK_AH_Proceeds_HKD_Bn=("proceeds_bn", "sum"),
     ).reset_index().rename(columns={"list_year": "Year"})

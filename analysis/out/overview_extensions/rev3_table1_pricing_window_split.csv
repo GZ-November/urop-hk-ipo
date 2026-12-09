@@ -1,22 +1,35 @@
 Panel,Specification,Outcome,Regressor,N,Estimate,SE,t_stat,p_val,R2
-A_Day1_Return,A1_Original_Window_Full,IR_pct_winsorised,hsi_ret_sub_window_pct_pos,2079,-0.0795,0.376,-0.21,0.8325,0.0098
-A_Day1_Return,A1_Original_Window_Full,IR_pct_winsorised,hsi_ret_sub_window_pct_neg,2079,1.4918,0.3997,3.73,0.0002,0.0098
-A_Day1_Return,A2_Original_Window_ValidPricingDate,IR_pct_winsorised,hsi_ret_sub_window_pct_pos,1727,-0.0715,0.4637,-0.15,0.8775,0.0062
-A_Day1_Return,A2_Original_Window_ValidPricingDate,IR_pct_winsorised,hsi_ret_sub_window_pct_neg,1727,0.9347,0.5307,1.76,0.0782,0.0062
-A_Day1_Return,A3_Split_at_Pricing_Date,IR_pct_winsorised,hsi_pre_pricing_pct_pos,1727,-1.4279,0.5145,-2.78,0.0055,0.013
-A_Day1_Return,A3_Split_at_Pricing_Date,IR_pct_winsorised,hsi_pre_pricing_pct_neg,1727,2.2381,0.667,3.36,0.0008,0.013
-A_Day1_Return,A3_Split_at_Pricing_Date,IR_pct_winsorised,hsi_post_pricing_pct_pos,1727,0.7758,0.8127,0.95,0.3398,0.013
-A_Day1_Return,A3_Split_at_Pricing_Date,IR_pct_winsorised,hsi_post_pricing_pct_neg,1727,0.6901,0.7942,0.87,0.3849,0.013
-A_Day1_Return,A3_Split_at_Pricing_Date,IR_pct_winsorised,Wald[hsi_pre_pricing_pct_pos = hsi_pre_pricing_pct_neg],1727,-3.666,0.9952,-3.68,0.0002,
-A_Day1_Return,A3_Split_at_Pricing_Date,IR_pct_winsorised,Wald[hsi_post_pricing_pct_pos = hsi_post_pricing_pct_neg],1727,0.0857,1.3118,0.07,0.9479,
-B_Offer_Price_Position,B1_Range_Deals,range_pos,hsi_pre_pricing_pct_pos,997,0.0039,0.007,0.56,0.5732,0.0428
-B_Offer_Price_Position,B1_Range_Deals,range_pos,hsi_pre_pricing_pct_neg,997,0.0126,0.0089,1.42,0.1551,0.0428
-B_Offer_Price_Position,B1_Range_Deals,log_p0_over_pmax,hsi_pre_pricing_pct_pos,997,0.002,0.0018,1.14,0.2563,0.0478
-B_Offer_Price_Position,B1_Range_Deals,log_p0_over_pmax,hsi_pre_pricing_pct_neg,997,0.0053,0.0026,2.05,0.0408,0.0478
-C_Room_to_Revise,C1_Fixed_vs_Range,IR_pct_winsorised,hsi_pre_pricing_pct_pos,1131,-14.0948,4.295,-3.28,0.001,0.0367
-C_Room_to_Revise,C1_Fixed_vs_Range,IR_pct_winsorised,hsi_pre_pricing_pct_neg,1131,10.6382,4.109,2.59,0.0096,0.0367
-C_Room_to_Revise,C1_Fixed_vs_Range,IR_pct_winsorised,hsi_pre_pricing_pct_pos:is_range,1131,13.1039,4.3457,3.02,0.0026,0.0367
-C_Room_to_Revise,C1_Fixed_vs_Range,IR_pct_winsorised,hsi_pre_pricing_pct_neg:is_range,1131,-9.609,4.201,-2.29,0.0222,0.0367
+A_Day1_Return,A1_Original_Window_Full,IR_pct_winsorised,hsi_ret_sub_window_pct_pos,2079,-0.08,0.3768,-0.21,0.832,0.0098
+A_Day1_Return,A1_Original_Window_Full,IR_pct_winsorised,hsi_ret_sub_window_pct_neg,2079,1.5033,0.4079,3.69,0.0002,0.0098
+A_Day1_Return,A2_Original_Window_ValidPricingDate,IR_pct_winsorised,hsi_ret_sub_window_pct_pos,1727,-0.0645,0.463,-0.14,0.8891,0.0061
+A_Day1_Return,A2_Original_Window_ValidPricingDate,IR_pct_winsorised,hsi_ret_sub_window_pct_neg,1727,0.9283,0.5306,1.75,0.0802,0.0061
+A_Day1_Return,A3_Split_at_Pricing_Date,IR_pct_winsorised,hsi_pre_pricing_pct_pos,1727,-1.4187,0.5138,-2.76,0.0058,0.0128
+A_Day1_Return,A3_Split_at_Pricing_Date,IR_pct_winsorised,hsi_pre_pricing_pct_neg,1727,2.2277,0.6668,3.34,0.0008,0.0128
+A_Day1_Return,A3_Split_at_Pricing_Date,IR_pct_winsorised,hsi_post_pricing_pct_pos,1727,0.7805,0.8127,0.96,0.3368,0.0128
+A_Day1_Return,A3_Split_at_Pricing_Date,IR_pct_winsorised,hsi_post_pricing_pct_neg,1727,0.688,0.7943,0.87,0.3864,0.0128
+A_Day1_Return,A3_Split_at_Pricing_Date,IR_pct_winsorised,Wald[hsi_pre_pricing_pct_pos = hsi_pre_pricing_pct_neg],1727,-3.6465,0.9938,-3.67,0.0002,
+A_Day1_Return,A3_Split_at_Pricing_Date,IR_pct_winsorised,Wald[hsi_post_pricing_pct_pos = hsi_post_pricing_pct_neg],1727,0.0926,1.3118,0.07,0.9437,
+A_Day1_Return,A4_Split_TpriceMinus1_ClustPricingMonth,IR_pct_winsorised,hsi_pre_pricing_m1_pct_pos,1727,-1.5244,0.6132,-2.49,0.0129,0.012
+A_Day1_Return,A4_Split_TpriceMinus1_ClustPricingMonth,IR_pct_winsorised,hsi_pre_pricing_m1_pct_neg,1727,1.8701,0.7915,2.36,0.0181,0.012
+A_Day1_Return,A4_Split_TpriceMinus1_ClustPricingMonth,IR_pct_winsorised,hsi_post_pricing_m1_pct_pos,1727,1.588,0.7663,2.07,0.0382,0.012
+A_Day1_Return,A4_Split_TpriceMinus1_ClustPricingMonth,IR_pct_winsorised,hsi_post_pricing_m1_pct_neg,1727,0.1116,0.8678,0.13,0.8976,0.012
+A_Day1_Return,A4_Split_TpriceMinus1_ClustPricingMonth,IR_pct_winsorised,Wald[hsi_pre_pricing_m1_pct_pos = hsi_pre_pricing_m1_pct_neg],1727,-3.3945,1.1508,-2.95,0.0032,
+B_Offer_Price_Position,B1_Range_Deals,range_pos,hsi_pre_pricing_pct_pos,997,0.0039,0.007,0.56,0.5758,0.0429
+B_Offer_Price_Position,B1_Range_Deals,range_pos,hsi_pre_pricing_pct_neg,997,0.0123,0.0089,1.38,0.1666,0.0429
+B_Offer_Price_Position,B2_Timing_Placebo_PostPricing,range_pos,hsi_pre_pricing_pct_pos,997,0.0062,0.0071,0.87,0.3856,0.0451
+B_Offer_Price_Position,B2_Timing_Placebo_PostPricing,range_pos,hsi_pre_pricing_pct_neg,997,0.0108,0.0089,1.21,0.2264,0.0451
+B_Offer_Price_Position,B2_Timing_Placebo_PostPricing,range_pos,hsi_post_pricing_pct_pos,997,0.0101,0.0097,1.04,0.2966,0.0451
+B_Offer_Price_Position,B2_Timing_Placebo_PostPricing,range_pos,hsi_post_pricing_pct_neg,997,-0.0028,0.0101,-0.28,0.7797,0.0451
+B_Offer_Price_Position,B1_Range_Deals,log_p0_over_pmax,hsi_pre_pricing_pct_pos,997,0.002,0.0018,1.15,0.2519,0.0477
+B_Offer_Price_Position,B1_Range_Deals,log_p0_over_pmax,hsi_pre_pricing_pct_neg,997,0.0052,0.0026,2.0,0.0458,0.0477
+B_Offer_Price_Position,B2_Timing_Placebo_PostPricing,log_p0_over_pmax,hsi_pre_pricing_pct_pos,997,0.0019,0.0019,1.01,0.3128,0.0483
+B_Offer_Price_Position,B2_Timing_Placebo_PostPricing,log_p0_over_pmax,hsi_pre_pricing_pct_neg,997,0.0053,0.0026,2.0,0.0459,0.0483
+B_Offer_Price_Position,B2_Timing_Placebo_PostPricing,log_p0_over_pmax,hsi_post_pricing_pct_pos,997,0.0016,0.0029,0.57,0.5698,0.0483
+B_Offer_Price_Position,B2_Timing_Placebo_PostPricing,log_p0_over_pmax,hsi_post_pricing_pct_neg,997,0.0003,0.003,0.11,0.9086,0.0483
+C_Room_to_Revise,C1_Fixed_vs_Range,IR_pct_winsorised,hsi_pre_pricing_pct_pos,1131,-14.0913,4.2952,-3.28,0.001,0.0367
+C_Room_to_Revise,C1_Fixed_vs_Range,IR_pct_winsorised,hsi_pre_pricing_pct_neg,1131,10.6374,4.1072,2.59,0.0096,0.0367
+C_Room_to_Revise,C1_Fixed_vs_Range,IR_pct_winsorised,hsi_pre_pricing_pct_pos:is_range,1131,13.1038,4.3459,3.02,0.0026,0.0367
+C_Room_to_Revise,C1_Fixed_vs_Range,IR_pct_winsorised,hsi_pre_pricing_pct_neg:is_range,1131,-9.6206,4.1996,-2.29,0.022,0.0367
 Z_Sample,Main Board exact prospectus date,,N,2118,,,,,
 Z_Sample,Valid pricing date (prospectus <= pricing < listing),,N,1728,,,,,
 Z_Sample,Median trading-calendar days pricing to listing,,days,7.0,,,,,

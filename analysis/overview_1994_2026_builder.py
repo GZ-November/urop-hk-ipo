@@ -58,6 +58,11 @@ def parse_dt(v: Any) -> dt.date | None:
     if isinstance(v, dt.date):
         return v
     s = str(v).strip()
+    if "\n" in s or "\r" in s:
+        parts = [parse_dt(p) for p in re.split(r"[\r\n]+", s) if p.strip()]
+        parts = [p for p in parts if p is not None]
+        if parts:
+            return parts[-1]
     for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%Y/%m/%d", "%d-%m-%Y", "%d/%m/%y", "%d-%m-%y"):
         try:
             return dt.datetime.strptime(s[:10], fmt).date()

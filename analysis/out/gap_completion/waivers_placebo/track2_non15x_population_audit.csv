@@ -1,0 +1,9 @@
+Subcohort,Total_N,Obs_Sub_N,Obs_Near15_bw045,Obs_Near15_bw065,Obs_Near15_bw150,Clawback_Rule,Notes
+Pre-May 1998 Main Board (<1998-05-01),206,0,0,0,0,Pre-PN18 (no statutory clawback),"0/206 positive sub multiples in panel/BBG (192 BBG 0.0 placeholder, 14 NaN); HKEX 1994-98.xls lack sub column; HKEXnews starts 1999-04-01."
+"May 1 - Jun 21, 1998 Main Board (pre-effective)",5,0,0,0,0,Pre-1998-06-22 PN18 effective date,0/5 positive sub multiples; BBG ECDR pre-1998-06-22 positive sub count = 0.
+Ex-Ante Waived No-15x-Trigger Global Offerings (1998-2025.08),68,68,8,10,27,"Ex-ante PN18 waiver with non-15x trigger (e.g. 9x-14x, 10x/50x 18C, or zero clawback)",Verified from HKEXnews prospectuses (includes 3 pre-Aug25 Ch.18C; excludes 100% public-offer-only 2161.HK).
+Public-Offer-Only Spin-Off (no International Tranche),1,1,1,1,1,100% HK Public Offer (no International Placing tranche; no clawback),"2161.HK (JBM Healthcare, 2021-02-05, 22.47x, 100% public). Excluded ex-ante from PN18 RD and from Global Offering placebo."
+Ex-Ante Waived Modified-15x-Trigger (1998-2025.08),68,68,5,8,26,Retains 15x trigger with reduced step-up (e.g. 5%->7.5% at 15x),Not a zero-clawback placebo because 15x remains an active statutory trigger.
+"Chapter 18C Specialist Tech (2023-2026, Rule 18C.09)",26,26,1,2,2,Rule 18C.09: 5% -> 10% at 10x -> 20% at 50x (NO 15x trigger),"Structurally sparse below 15x: only 2 deals <15x (2533.HK 2.52x, 2432.HK 9.25x); all 23 post-Aug25 >=22.55x."
+Post-Aug 2025 Mechanism B (2025-2026),148,148,3,8,23,"Fixed >=10% retail allocation, zero clawback","At |z|<=0.45: N=3 (0 below 15x, 3 above 15x — zero left support). Smallest 10 are <=9.28x."
+Pooled Non-15x Main Board Placebo (Global Offerings),239,239,12,19,51,Zero 15x statutory trigger across all constituents,Ex-ante waived no-15x (1998-2025) + Ch.18C (post-Aug25) + Mechanism B (post-Aug25).
