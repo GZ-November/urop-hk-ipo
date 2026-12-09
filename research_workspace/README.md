@@ -10,7 +10,7 @@ The observation cutoff is 30 September 2026.
 | [01_workbooks](01_workbooks/) | Canonical 2026 quarterly Excel workbooks |
 | [02_research_inputs](02_research_inputs/) | Clean quarterly CSVs, master panel, A+H references, and margin observations |
 | [03_data_dictionary](03_data_dictionary/) | Quarterly codebooks, variable registry, and terminology |
-| [04_reports_and_plans](04_reports_and_plans/) | PDF/LaTeX progress report, current plan, design, and repair status |
+| [04_reports_and_plans](04_reports_and_plans/) | UROP1100T report, 120-page research monograph, current plan, and repair status |
 | [05_analysis_results](05_analysis_results/) | Generated tables and figures, grouped by research topic |
 | [06_sources_and_audits](06_sources_and_audits/) | Official sources, source evidence, extraction records, and audits |
 | [07_historical_data](07_historical_data/) | Stored 2025 Q1/Q2 workbooks and cross-year inputs |
@@ -18,7 +18,8 @@ The observation cutoff is 30 September 2026.
 ## Frequently used files
 
 - [2026 Q3 Excel workbook](01_workbooks/2026_Q3_IPO_Data.xlsx)
-- [English research progress report](04_reports_and_plans/Research_Progress_Report.pdf)
+- [UROP1100T submission report (12 pp.)](04_reports_and_plans/UROP1100T_ZHU%20Jia%20Qi.pdf)
+- [Complete Hong Kong IPO monograph (120 pp.)](04_reports_and_plans/Full_Overview_Manuscript.pdf)
 - [Current research plan](04_reports_and_plans/Current_Research_Plan.md)
 - [All-years master panel](02_research_inputs/All_Years_Master_Panel.csv)
 
@@ -28,7 +29,7 @@ The master includes both 2025 and 2026 listings. Select actual 2026 listing date
 
 These entries are relative links to canonical files, not independent copies. Opening a link opens the original. Updated canonical files appear here automatically. Follow the pipeline's source, validation, and review requirements before changing data.
 
-The PDF is an exported snapshot of the earlier analysis, before the PR #28 additions. Use generated results and the current plan for the latest state. Changes to its LaTeX source require a new PDF export.
+Superseded earlier drafts and progress reports are archived in [history_documents/](../history_documents/README.md). Changes to LaTeX sources require recompiling the corresponding PDF.
 
 The catalog in [config/research_workspace.json](../config/research_workspace.json) defines the links. To recreate missing links or validate the index:
 
